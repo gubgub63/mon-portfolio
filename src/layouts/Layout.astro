@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import SeoHead from '../components/SeoHead.astro';
 import { sitePath } from '../lib/paths';
 
 interface Props {
@@ -36,7 +37,6 @@ const navigation = isTrail
           { href: `${homePath}#highlights`, label: isFrench ? 'À la une' : 'Highlights' },
       ];
 const contactHref = `${pagePath}#contact`;
-const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astro.url).href;
 ---
 
 <!doctype html>
@@ -44,18 +44,21 @@ const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astr
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={description} />
         <meta name="theme-color" content="#ffffff" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href={absoluteUrl(pagePath)} />
-        <link rel="alternate" hreflang="en" href={absoluteUrl(isTrail ? '/trail/' : '/')} />
-        <link rel="alternate" hreflang="fr" href={absoluteUrl(isTrail ? '/fr/trail/' : '/fr/')} />
-        <link
-            rel="alternate"
-            hreflang="x-default"
-            href={absoluteUrl(isTrail ? defaultTrailPath : '/')}
+        <SeoHead
+            lang={lang}
+            title={title}
+            description={description}
+            enPath={isTrail ? '/trail/' : '/'}
+            frPath={isTrail ? defaultTrailPath : '/fr/'}
+            defaultLang={isTrail ? 'fr' : 'en'}
+            image={{
+                path: '/images/profile.png',
+                alt: isFrench ? 'Portrait d’Enzo Gubbiotti' : 'Portrait of Enzo Gubbiotti',
+                width: 460,
+                height: 460,
+            }}
+            twitterCard="summary"
         />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <title>{title}</title>

@@ -7,6 +7,7 @@ export const profile = {
     email: 'enzogubbiotti63@gmail.com',
     handle: 'gubgub63',
     role: 'Full-Stack Developer',
+    roleFr: 'Développeur full-stack',
     location: 'France',
     bio: 'Building thoughtful web experiences, from e-commerce to the trails.',
     about: [

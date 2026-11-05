@@ -37,6 +37,21 @@ for (const page of pages) {
     }
 }
 
+for (const file of ['robots.txt', 'sitemap-index.xml', 'sitemap-0.xml']) {
+    const path = join(dist, file);
+    if (!existsSync(path)) {
+        errors.push(`${file} was not generated`);
+        continue;
+    }
+    for (const [url] of readFileSync(path, 'utf8').matchAll(/https?:\/\/[^\s<"]+/g)) {
+        if (url.includes('sitemaps.org') || url.includes('google.com') || url.includes('w3.org'))
+            continue;
+        if (!new URL(url).pathname.startsWith(`${base}/`)) {
+            errors.push(`${file}: ${url} is outside the deployment base`);
+        }
+    }
+}
+
 if (errors.length) {
     console.error(errors.join('\n'));
     process.exitCode = 1;

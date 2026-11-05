@@ -21,6 +21,13 @@ npm run preview
 
 - `/trail/gr441/` and `/fr/trail/gr441/`: dedicated GR441 project, with an early 2027 supported FKT goal confirmed by Enzo. Includes motivation, interactive relief and synchronised elevation profile, preparation steps, an existing preparation video and a project-specific contact email. Reconnaissance and logistics are shown as work to organise; no target time or exact date is invented.
 
+## SEO
+
+- `astro.config.mjs` sets `site` and `base` (the same values the Pages workflow passes on the command line) so local builds produce correct absolute URLs.
+- `@astrojs/sitemap` writes `sitemap-index.xml` with EN/FR alternates; `src/pages/robots.txt.ts` builds `robots.txt` from `site` + `base`. On a project site crawlers only read the domain-root robots.txt, so submit the sitemap in Google Search Console.
+- `src/components/SeoHead.astro`, shared by both layouts: description, canonical, `hreflang` (en, fr, x-default: English for developer pages, French for trail pages), Open Graph and Twitter tags, and a schema.org `Person` JSON-LD built from `src/data/profile.ts`.
+- `scripts/check-pages-build.mjs` also checks that robots.txt and the sitemap exist and stay under the deployment base.
+
 ## Content and provenance
 
 - `src/data/profile.ts`: identity, career, technologies and public projects. Accenture start (September 2026) confirmed by Enzo; contact links (TikTok, UTMB, plus LinkedIn and Strava once filled in) live here too.

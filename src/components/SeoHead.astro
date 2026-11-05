@@ -1,0 +1,83 @@
+---
+/**
+ * Shared SEO tags for every page: description, canonical, hreflang (EN, FR,
+ * x-default), Open Graph, Twitter card and a schema.org Person JSON-LD.
+ * Every path is site-relative (e.g. '/fr/trail/'); the deployment base is added here.
+ */
+import { profile } from '../data/profile';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+    lang: 'en' | 'fr';
+    title: string;
+    description: string;
+    /** Site-relative paths of this page in each language. */
+    enPath: string;
+    frPath: string;
+    /** Language served to visitors whose language matches neither version. */
+    defaultLang: 'en' | 'fr';
+    image: { path: string; alt: string; width: number; height: number };
+    /** `summary_large_image` for landscape images, `summary` for square ones. */
+    twitterCard?: 'summary' | 'summary_large_image';
+}
+
+const {
+    lang,
+    title,
+    description,
+    enPath,
+    frPath,
+    defaultLang,
+    image,
+    twitterCard = 'summary_large_image',
+} = Astro.props;
+const fr = lang === 'fr';
+const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astro.url).href;
+const canonical = absoluteUrl(fr ? frPath : enPath);
+const imageUrl = absoluteUrl(image.path);
+const sameAs = [
+    profile.github,
+    profile.tiktok,
+    profile.utmb,
+    profile.linkedin,
+    profile.strava,
+].filter(Boolean);
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: fr ? profile.roleFr : profile.role,
+    worksFor: { '@type': 'Organization', name: 'Accenture' },
+    url: absoluteUrl(fr ? '/fr/' : '/'),
+    image: absoluteUrl(profile.avatar),
+    sameAs,
+};
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={absoluteUrl(enPath)} />
+<link rel="alternate" hreflang="fr" href={absoluteUrl(frPath)} />
+<link
+    rel="alternate"
+    hreflang="x-default"
+    href={absoluteUrl(defaultLang === 'fr' ? frPath : enPath)}
+/>
+<link rel="sitemap" href={sitePath('/sitemap-index.xml')} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={fr ? 'fr_FR' : 'en_GB'} />
+<meta property="og:locale:alternate" content={fr ? 'en_GB' : 'fr_FR'} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={image.alt} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

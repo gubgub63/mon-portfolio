@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
+import SeoHead from '../components/SeoHead.astro';
 import { sitePath } from '../lib/paths';
 import '../styles/trail.css';
 import displayFont from '../assets/fonts/manrope-400.ttf?url';
@@ -16,8 +17,6 @@ const homePath = fr ? '/fr/' : '/';
 const trailPath = fr ? '/fr/trail/' : '/trail/';
 const englishPath = project ? '/trail/gr441/' : '/trail/';
 const frenchPath = project ? '/fr/trail/gr441/' : '/fr/trail/';
-const pagePath = fr ? frenchPath : englishPath;
-const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astro.url).href;
 ---
 
 <!doctype html>
@@ -25,17 +24,24 @@ const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astr
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={description} />
         <meta name="theme-color" content="#f4f1e9" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={absoluteUrl('/images/trail/auvergne.webp')} />
-        <link rel="canonical" href={absoluteUrl(pagePath)} />
-        <link rel="alternate" hreflang="en" href={absoluteUrl(englishPath)} />
-        <link rel="alternate" hreflang="fr" href={absoluteUrl(frenchPath)} />
-        <!-- The trail world defaults to French. -->
-        <link rel="alternate" hreflang="x-default" href={absoluteUrl(frenchPath)} />
+        <!-- The trail world defaults to French (x-default). -->
+        <SeoHead
+            lang={lang}
+            title={title}
+            description={description}
+            enPath={englishPath}
+            frPath={frenchPath}
+            defaultLang="fr"
+            image={{
+                path: '/images/trail/auvergne.webp',
+                alt: fr
+                    ? 'Les volcans de la Chaîne des Puys vus depuis le puy de Dôme'
+                    : 'The Chaîne des Puys volcanoes seen from Puy de Dôme',
+                width: 1600,
+                height: 1200,
+            }}
+        />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <link rel="preload" href={displayFont} as="font" type="font/ttf" crossorigin />
         <title>{title}</title>

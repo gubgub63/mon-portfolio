@@ -214,7 +214,7 @@ The button pair supplies the principal action contrast; the foreground token car
 
 ### Neutral
 
-The background is the page canvas, surface is the subtle inset fill, muted is secondary prose and border defines quiet boundaries. The contribution graph uses surface, foreground and foreground/background mixes at 20%, 38% and 61%, rather than a separate green palette.
+The background is the page canvas, surface is the subtle inset fill, muted is secondary prose and border defines quiet boundaries.
 
 **The Reference Rule.** Preserve the supplied reference's monochrome hierarchy. Existing muted purple and green project illustrations remain small content surfaces, not accents to expand across the page.
 
@@ -236,7 +236,7 @@ The system sans stack is shared throughout. Identity uses a medium-weight name; 
 
 The frontmatter records desktop roles. At the mobile breakpoint, the role becomes 28px, section headings 26px, identity name 24px and introduction 16px. Body remains 16px. Timeline titles are 17px. Supporting project and timeline copy is 14px, with project descriptions increased to 15px on mobile. Small metadata and uppercase project links are intentionally compact in the reference.
 
-Headings use balanced wrapping and tight tracking. Long email addresses wrap within their flex child. Contribution counts use tabular numerals. English and French are shipped on separate routes.
+Headings use balanced wrapping and tight tracking. Long email addresses wrap within their flex child. English and French are shipped on separate routes.
 
 ### Trail world
 
@@ -284,7 +284,7 @@ Reduced motion cancels entrance animations, clears hero transforms and route das
 
 ### Developer world
 
-Small labels use gently rounded corners, actions use a 7px radius, project cards and photographs 12px, and featured/contact containers 14px. Interest labels are pills. The avatar alone uses a circular crop. Contribution cells use 2px corners, reducing to 1px on small screens.
+Small labels use gently rounded corners, actions use a 7px radius, project cards and photographs 12px, and featured/contact containers 14px. Interest labels are pills. The avatar alone uses a circular crop.
 
 ### Trail world
 
@@ -318,7 +318,7 @@ A real button cycles three overlapping photographs; the stacks use distinct smal
 
 ### Activity and disclosure
 
-The monochrome contribution grid is a dated source snapshot, with a source link, total and accessible daily table in a native disclosure. Timeline details and technology details use buttons with `aria-expanded` and `aria-controls`. Empty activity data has a meaningful fallback link.
+Timeline details and technology details use buttons with `aria-expanded` and `aria-controls`.
 
 ### Motion
 
@@ -356,7 +356,7 @@ The following reference and pixel-effect rules apply to the developer world; tra
 
 - Do preserve the supplied reference's composition, neutral hierarchy and profile pixel effect.
 - Do maintain English copy, both themes, visible keyboard focus and reduced-motion behavior.
-- Do keep avatar, stock illustrations and dated contribution data accurately described.
+- Do keep avatar and stock illustrations accurately described.
 - Do use actual repository destinations and verified career facts.
 
 ### Don't:

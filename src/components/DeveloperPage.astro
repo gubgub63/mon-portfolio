@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
 import PixelPortrait from './PixelPortrait.astro';
-import GitHubActivity from './GitHubActivity.astro';
 import { profile, experience, stackGroups, projects } from '../data/profile';
 import { sitePath } from '../lib/paths';
 
@@ -13,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const email = profile.email;
-const featured = ['mystats', 'nourino']
+const featured = ['nourino']
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project) => project !== undefined);
 const projectCards = projects.filter((project) => !featured.includes(project));
@@ -78,6 +77,11 @@ const copy = {
         contactCopy:
             "Have a web project in mind, a technical challenge, or a trail recommendation? I'd love to hear about it. Let's start a conversation.",
         findGithub: 'Find me on GitHub',
+        findTiktok: 'Follow me on TikTok',
+        findUtmb: 'My UTMB runner profile',
+        findLinkedin: 'Connect on LinkedIn',
+        findStrava: 'Follow me on Strava',
+        since: 'Since',
     },
     fr: {
         role: 'Développeur full-stack',
@@ -124,14 +128,14 @@ const copy = {
         contactCopy:
             "Vous avez un projet web, un défi technique ou un parcours de trail à me conseiller ? Écrivez-moi, je serai ravi d'en parler.",
         findGithub: 'Retrouvez-moi sur GitHub',
+        findTiktok: 'Suivez-moi sur TikTok',
+        findUtmb: 'Mon profil de coureur UTMB',
+        findLinkedin: 'Échangeons sur LinkedIn',
+        findStrava: 'Suivez-moi sur Strava',
+        since: 'Depuis',
     },
 }[lang];
 const frenchProjects: Record<string, { summary: string; description: string }> = {
-    mystats: {
-        summary: 'Un tableau de bord personnel pour suivre mes activités Strava.',
-        description:
-            'Distance, dénivelé, temps en mouvement, sorties récentes et graphiques par semaine ou par sport : myStats rassemble mes activités Strava dans un même tableau de bord. La capture utilise des données fictives.',
-    },
     nourino: {
         summary: 'Suivre ses repas et leurs apports en toute simplicité.',
         description:
@@ -140,17 +144,12 @@ const frenchProjects: Record<string, { summary: string; description: string }> =
     portfolio: {
         summary: 'Mon parcours, mes projets et ma passion pour le trail.',
         description:
-            'Un site créé avec Astro et TypeScript pour présenter mon parcours, mes projets et mon activité sur GitHub.',
+            'Un site créé avec Astro et TypeScript pour présenter mon parcours, mes projets et mon univers trail, en français et en anglais.',
     },
     dansenity: {
         summary: 'Cours de danse, professeurs et élèves réunis au même endroit.',
         description:
             'Une plateforme qui permet de découvrir des cours de danse, de réserver et de payer en ligne. Elle propose aussi des outils pour les professeurs et les administrateurs.',
-    },
-    pykemon: {
-        summary: 'Un jeu inspiré de Pokémon pour apprendre Python.',
-        description:
-            'Un jeu inspiré de Pokémon, développé en Python dans le cadre d’un projet scolaire en spécialité NSI.',
     },
 };
 const projectSummary = (project: (typeof projects)[number]) =>
@@ -159,10 +158,9 @@ const projectDescription = (project: (typeof projects)[number]) =>
     fr ? frenchProjects[project.slug]?.description || project.description : project.description;
 const projectTitle = (project: (typeof projects)[number]) =>
     fr && project.slug === 'portfolio' ? 'Portfolio personnel' : project.title;
-const experienceCopy: Record<string, { role: string; period: string; description: string }> = {
+const experienceCopy: Record<string, { role: string; period?: string; description: string }> = {
     Accenture: {
         role: 'Développeur full-stack',
-        period: 'Depuis le 14 septembre',
         description: 'Développement frontend et backend d’applications web dans le cadre d’un CDI.',
     },
     'De Bussac Multimedia': {
@@ -172,6 +170,24 @@ const experienceCopy: Record<string, { role: string; period: string; description
             'Création de sites e-commerce avec WordPress et WooCommerce, ACF, Gutenberg et Timber.',
     },
 };
+/** "September 2026" / "septembre 2026": month and year in full words. */
+const formatStart = ({ month, year }: { month: number; year: number }) =>
+    new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(Date.UTC(year, month - 1, 1)));
+const periodLabel = (item: (typeof experience)[number]) =>
+    item.start
+        ? `${copy.since} ${formatStart(item.start)}`
+        : (fr && experienceCopy[item.company]?.period) || item.period;
+const contactLinks = [
+    { href: profile.tiktok, icon: 'tiktok', label: copy.findTiktok, value: profile.tiktokHandle },
+    { href: profile.utmb, icon: 'mountain', label: copy.findUtmb, value: 'UTMB World' },
+    { href: profile.linkedin, icon: 'linkedin', label: copy.findLinkedin, value: 'LinkedIn' },
+    // TODO(enzo): Strava has no dedicated icon yet; replace `arrow` if you add one to Icon.astro.
+    { href: profile.strava, icon: 'arrow', label: copy.findStrava, value: 'Strava' },
+].filter((link) => link.href);
 ---
 
 <Layout
@@ -245,9 +261,7 @@ const experienceCopy: Record<string, { role: string; period: string; description
                 .filter((e) => e.company !== 'Education')
                 .map((item) => (
                     <article class="timeline-row">
-                        <p class="period">
-                            {fr ? experienceCopy[item.company]?.period || item.period : item.period}
-                        </p>
+                        <p class="period">{periodLabel(item)}</p>
                         <div>
                             <h3>
                                 {fr ? experienceCopy[item.company]?.role || item.role : item.role}
@@ -304,13 +318,7 @@ const experienceCopy: Record<string, { role: string; period: string; description
                                 src={sitePath(
                                     project.featureImage || '/images/trail-mountains.jpg',
                                 )}
-                                alt={
-                                    project.slug === 'mystats'
-                                        ? fr
-                                            ? 'Aperçu du tableau de bord myStats avec des données fictives'
-                                            : 'myStats dashboard preview with sample activity data'
-                                        : project.featureImageAlt || project.title
-                                }
+                                alt={project.title}
                                 width="1440"
                                 height="1000"
                                 loading="lazy"
@@ -369,20 +377,8 @@ const experienceCopy: Record<string, { role: string; period: string; description
                                 : `Explore ${project.title} on GitHub`
                         }
                     >
-                        {project.slug === 'pykemon' ? (
-                            <img
-                                src={sitePath('/images/pykemon-map.png')}
-                                alt={fr ? 'Carte du jeu Pykemon' : 'Pykemon game map'}
-                                width="400"
-                                height="300"
-                                loading="lazy"
-                            />
-                        ) : (
-                            <>
-                                <Icon name="code" size={34} />
-                                <span>{projectTitle(project)}</span>
-                            </>
-                        )}
+                        <Icon name="code" size={34} />
+                        <span>{projectTitle(project)}</span>
                     </a>
                     <div class="project-copy">
                         <h3>
@@ -538,7 +534,6 @@ const experienceCopy: Record<string, { role: string; period: string; description
             </button>
         </div>
     </section>
-    <GitHubActivity lang={lang} />
     <section id="contact" data-reveal>
         <div class="section-heading">
             <h2>{copy.contactTitle}</h2>
@@ -566,6 +561,18 @@ const experienceCopy: Record<string, { role: string; period: string; description
                     </span>
                     <Icon name="arrow" size={16} />
                 </a>
+                {contactLinks.map((link) => (
+                    <a class="contact-card" href={link.href} target="_blank" rel="noreferrer">
+                        <span class="contact-icon">
+                            <Icon name={link.icon} />
+                        </span>
+                        <span>
+                            <small>{link.label}</small>
+                            <span>{link.value}</span>
+                        </span>
+                        <Icon name="arrow" size={16} />
+                    </a>
+                ))}
             </div>
         </div>
     </section>

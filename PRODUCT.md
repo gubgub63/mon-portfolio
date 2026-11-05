@@ -8,11 +8,11 @@ web
 
 ## Product Purpose
 
-Enzo's English-language personal portfolio, presenting his career, technical stack, real projects, GitHub activity and interest in trail running.
+Enzo's English-language personal portfolio, presenting his career, technical stack, real projects and interest in trail running.
 
 ## Capabilities and Constraints
 
-Astro static website. Content is grounded in existing source and the public gubgub63 GitHub profile. Current public profile says Full-Stack Developer at Accenture, BUT Informatique graduate, previously apprentice at De Bussac Multimedia. The user confirms the name Enzo Gubbiotti, contact email enzogubbiotti63@gmail.com, and current Full-Stack Developer role at Accenture on a permanent contract (CDI) since September 14. The start year remains unconfirmed: display the day and month without inventing a year. Other exact career dates remain unconfirmed.
+Astro static website. Content is grounded in existing source and the public gubgub63 GitHub profile. Current public profile says Full-Stack Developer at Accenture, BUT Informatique graduate, previously apprentice at De Bussac Multimedia. The user confirms the name Enzo Gubbiotti, contact email enzogubbiotti63@gmail.com, and current Full-Stack Developer role at Accenture on a permanent contract (CDI) since September 2026. Other exact career dates remain unconfirmed.
 
 ## Brand Commitments
 
@@ -20,7 +20,7 @@ User explicitly requires close fidelity to https://renlenon.vercel.app/ includin
 
 ## Evidence on Hand
 
-Existing src/data/projects.json; https://github.com/gubgub63; public GitHub contribution calendar. User's current source modifications were inspected before replacement.
+Existing src/data/projects.json; https://github.com/gubgub63; User's current source modifications were inspected before replacement.
 
 ## Asset and Data Truth
 

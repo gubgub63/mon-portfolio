@@ -1,5 +1,5 @@
 /** Public profile truth: https://github.com/gubgub63 (retrieved October 4, 2026).
- * Name, email and current employment were confirmed directly by the user.
+ * Name, email, current employment and its start (September 2026) were confirmed directly by the user.
  */
 export const profile = {
     name: 'Enzo Gubbiotti',
@@ -15,6 +15,15 @@ export const profile = {
         "Away from the keyboard, you'll find me on the trails. Running and ultra-trail inspire some of my favourite side projects — bringing the things I love to build closer to the things I love to do.",
     ],
     github: 'https://github.com/gubgub63',
+    tiktok: 'https://www.tiktok.com/@enzo_gubbiotti',
+    tiktokHandle: '@enzo_gubbiotti',
+    utmb: 'https://utmb.world/fr/runner/7379898.enzo.gubbiotti',
+    // TODO(enzo): add your LinkedIn profile URL (e.g. https://www.linkedin.com/in/…).
+    // The contact card appears automatically once this is filled in.
+    linkedin: '',
+    // TODO(enzo): add your Strava athlete URL (e.g. https://www.strava.com/athletes/…).
+    // The contact card appears automatically once this is filled in.
+    strava: '',
     avatar: '/images/profile.png',
     interests: ['Trail running', 'Ultra-trail', 'Building side projects'],
 };
@@ -23,7 +32,8 @@ export const experience = [
     {
         role: 'Full-Stack Developer',
         company: 'Accenture',
-        period: 'Since September 14',
+        /** Start month (1–12) and year, displayed in full words in EN and FR. */
+        start: { month: 9, year: 2026 },
         current: true,
         description:
             'Working across frontend and backend to build web applications, on a permanent contract.',
@@ -62,18 +72,6 @@ export const stackGroups = [
 
 export const projects = [
     {
-        slug: 'mystats',
-        title: 'myStats',
-        summary: 'A personal dashboard for Strava activities.',
-        description:
-            'Track distance, elevation, moving time and activity totals, with weekly charts, sport filters and recent runs. The preview uses sample data.',
-        repo: 'https://github.com/gubgub63/MyStravaStats',
-        featureImage: '/images/mystats-dashboard.webp',
-        featureImageAlt: 'myStats dashboard preview with sample activity data',
-        technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Recharts'],
-        source: 'MyStravaStats repository README and demo screenshot',
-    },
-    {
         slug: 'nourino',
         title: 'Nourino',
         summary: 'A simpler way to track meals and macros.',
@@ -95,7 +93,7 @@ export const projects = [
         title: 'Personal Portfolio',
         summary: 'A little about me and the things I build.',
         description:
-            'My personal portfolio, built with Astro and TypeScript, featuring a pixelated avatar, accessible interactions, and real GitHub activity.',
+            'My personal portfolio, built with Astro and TypeScript, featuring a pixelated avatar, accessible interactions, and a bilingual trail section.',
         repo: 'https://github.com/gubgub63/mon-portfolio',
         technologies: ['Astro', 'TypeScript', 'CSS'],
         year: 2026,
@@ -110,16 +108,5 @@ export const projects = [
         repo: 'https://github.com/gubgub63/dansenity',
         technologies: ['Symfony', 'PHP', 'Stripe'],
         source: 'Public repository controllers and dependency manifests',
-    },
-    {
-        slug: 'pykemon',
-        title: 'Pykemon',
-        summary: 'Learning Python, one Pokémon at a time.',
-        description:
-            'A Pokémon-inspired fangame written in Python as an NSI computer science school project.',
-        repo: 'https://github.com/gubgub63/Pykemon',
-        technologies: ['Python'],
-        year: 2022,
-        source: 'Public repository README',
     },
 ];

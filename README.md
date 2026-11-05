@@ -23,7 +23,7 @@ npm run preview
 
 ## Content and provenance
 
-- `src/data/profile.ts`: identity, career, technologies and public projects. Career start year remains unspecified because only September 14 was confirmed.
+- `src/data/profile.ts`: identity, career, technologies and public projects. Accenture start (September 2026) confirmed by Enzo; contact links (TikTok, UTMB, plus LinkedIn and Strava once filled in) live here too.
 - `src/data/trail-copy.ts`: English and French trail copy. The UTMB Index ambition (700 in 2027) is read from `src/data/utmb-index.ts`.
 - `src/data/utmb-index.ts`: single source for the UTMB Index values (overall, 20K, 50K, 100K, 100M), their retrieval date and the index goal. Update values and date together.
 - `src/data/gr441-project.ts`: bilingual project copy and confirmed early 2027 supported-attempt details.
@@ -33,7 +33,6 @@ npm run preview
 - `src/data/trail-results.json`: verified UTMB results snapshot retrieved October 4, 2026, including DNF status. Refresh data and date together.
 - `src/data/trail-social.ts`: confirmed TikTok account and public follower/like counts observed October 11, 2026. Refresh counts and date together; likes are cumulative across the account. The local AVIF preparation cover links out to its original post without an embed.
 - `TRAIL-AUDIT.md`: earlier trail positioning audit and content needs for brand outreach; current appearance is documented in the design files above.
-- `public/data/github.json`: dated GitHub contribution snapshot refreshed by `npm run github:update` and before `npm run build`. The Pages workflow refreshes and redeploys every four hours and on pushes to `main`. `reportedTotal` is the profile headline; `total` sums visible daily values and may differ. Failed or incomplete responses stop the build without replacing the previous snapshot.
 - `public/images/SOURCES.md`: general image provenance. Developer trail-interest photos are illustrations, not personal outings or application screenshots.
 - `public/images/trail/SOURCES.md` and image sidecars: trail photographers, sources, licenses and adaptations. Landscapes illustrate destinations; the trail portrait comes from Enzo's confirmed UTMB profile and the AVIF cover from his confirmed TikTok account. No generated raster is used in the trail redesign.
 

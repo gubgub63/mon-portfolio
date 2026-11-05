@@ -10,6 +10,7 @@ import RaceRoutes from './RaceRoutes.astro';
 import { trailSocial } from '../data/trail-social';
 import { sitePath } from '../lib/paths';
 import { gr441Project } from '../data/gr441-project';
+import { utmbIndex, utmbIndexCategories } from '../data/utmb-index';
 
 const { lang } = Astro.props as { lang: Language };
 const copy = trailCopy[lang];
@@ -365,7 +366,7 @@ const projectNames: Record<string, string> = {
                     <h3 id="utmb-heading">UTMB Index</h3>
                     <a
                         class="text-link"
-                        href={trailResults.profileUrl}
+                        href={utmbIndex.profileUrl}
                         target="_blank"
                         rel="noreferrer"
                     >
@@ -373,11 +374,11 @@ const projectNames: Record<string, string> = {
                     </a>
                 </div>
                 <dl class="runner-indexes">
-                    {trailResults.indexes.map((category) => (
-                        <div class:list={{ 'index-overall': category.piCategory === 'general' }}>
-                            <dt>{indexLabels[category.piCategory]}</dt>
+                    {utmbIndexCategories.map((category) => (
+                        <div class:list={{ 'index-overall': category === 'general' }}>
+                            <dt>{indexLabels[category]}</dt>
                             <dd>
-                                {category.index ?? (
+                                {utmbIndex[category] ?? (
                                     <span class="index-unrated">{copy.notRated}</span>
                                 )}
                             </dd>
@@ -386,8 +387,8 @@ const projectNames: Record<string, string> = {
                 </dl>
                 <p class="source-note">
                     {copy.publishedProfile} ·{' '}
-                    <time datetime={trailResults.retrievedAt}>
-                        {formatDate(trailResults.retrievedAt)}
+                    <time datetime={utmbIndex.retrievedAt}>
+                        {formatDate(utmbIndex.retrievedAt)}
                     </time>
                 </p>
             </div>

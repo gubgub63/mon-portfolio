@@ -1,4 +1,5 @@
 import { gr441Project } from './gr441-project';
+import { utmbIndexGoal } from './utmb-index';
 
 export type Language = 'en' | 'fr';
 
@@ -13,7 +14,7 @@ export const trailCopy = {
         eyebrow: 'Trail & ultra · Auvergne',
         heroRole: 'From the volcanoes.',
         heroRoleAside: 'Towards the long distance.',
-        intro: 'An Espoir category win at La Gentiane and a 114 km ultra finish. My goal for 2026 is to reach a UTMB Index of 700. I’m building my next chapter around the GR441, UTLAC and Val d’Aran, with the ambition of making a life in trail running.',
+        intro: `An Espoir category win at La Gentiane and a 114 km ultra finish. My goal for ${utmbIndexGoal.year} is to reach a UTMB Index of ${utmbIndexGoal.target}. I’m building my next chapter around the GR441, UTLAC and Val d’Aran, with the ambition of making a life in trail running.`,
         partnershipButton: 'Discuss a partnership',
         goalsButton: 'My 2027 goals',
         resultsButton: 'Race results',
@@ -131,7 +132,7 @@ export const trailCopy = {
                 timing: '2027',
                 type: 'Race goal',
                 description:
-                    'Cross the Triangolo Lariano from Menaggio to Lecco. Long climbs above Lake Como and a night on the ridges, for my first ultra beyond 100 km.',
+                    'Cross the Triangolo Lariano from Menaggio to Lecco: 6,200 m of climbing above Lake Como and a night out on the mountain ridges.',
                 linkLabel: 'Explore UTLAC',
             },
             {
@@ -164,7 +165,7 @@ export const trailCopy = {
         eyebrow: 'Trail & ultra · Auvergne',
         heroRole: 'Des volcans.',
         heroRoleAside: 'Vers la longue distance.',
-        intro: 'Une victoire en catégorie Espoir à La Gentiane et un ultra de 114 km terminé. Mon objectif pour 2026 : atteindre un index UTMB de 700. Je construis la suite autour du GR441, de l’UTLAC et du Val d’Aran, avec l’ambition de faire du trail mon quotidien.',
+        intro: `Une victoire en catégorie Espoir à La Gentiane et un ultra de 114 km terminé. Mon objectif pour ${utmbIndexGoal.year} : atteindre un index UTMB de ${utmbIndexGoal.target}. Je construis la suite autour du GR441, de l’UTLAC et du Val d’Aran, avec l’ambition de faire du trail mon quotidien.`,
         partnershipButton: 'Parlons partenariat',
         goalsButton: 'Mes objectifs 2027',
         resultsButton: 'Résultats de course',
@@ -285,7 +286,7 @@ export const trailCopy = {
                 timing: '2027',
                 type: 'Objectif de course',
                 description:
-                    'Traverser le Triangolo Lariano de Menaggio à Lecco. De longues montées au-dessus du lac de Côme et une nuit sur les crêtes, pour mon premier ultra au-delà de 100 km.',
+                    'Traverser le Triangolo Lariano de Menaggio à Lecco : 6 200 m de dénivelé positif au-dessus du lac de Côme et une nuit en montagne, sur les crêtes.',
                 linkLabel: 'Découvrir l’UTLAC',
             },
             {

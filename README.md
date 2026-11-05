@@ -24,12 +24,13 @@ npm run preview
 ## Content and provenance
 
 - `src/data/profile.ts`: identity, career, technologies and public projects. Career start year remains unspecified because only September 14 was confirmed.
-- `src/data/trail-copy.ts`: English and French trail copy, including the UTMB Index 700 ambition.
+- `src/data/trail-copy.ts`: English and French trail copy. The UTMB Index ambition (700 in 2027) is read from `src/data/utmb-index.ts`.
+- `src/data/utmb-index.ts`: single source for the UTMB Index values (overall, 20K, 50K, 100K, 100M), their retrieval date and the index goal. Update values and date together.
 - `src/data/gr441-project.ts`: bilingual project copy and confirmed early 2027 supported-attempt details.
 - `src/data/trail.ts`: 2027 ambitions and linked race/route sources; goals do not imply confirmed entries.
 - `src/data/gr441-route.json`: original simplified 2D projection and public FKT GPX source.
 - `src/data/gr441-3d.json`: local geographic GR441 points (about 150 m apart) and a 19 × 31 IGN RGE ALTI® elevation grid, with sources and retrieval date. `TrailRoute.astro` renders a static SVG on the server and enhances it with drag rotation, keyboard orientation, zoom, 2D/3D switching and a distance/altitude slider. Relief is exaggerated ×8 and labelled. Data illustrates a planned route, not a personal activity or navigation aid. Elevations © IGN, Licence Ouverte 2.0. Refresh manually with `python3 scripts/build-trail-route.py`; building and viewing the site require no elevation API calls.
-- `src/data/trail-results.json`: verified UTMB snapshot retrieved October 4, 2026, including indexes, results and DNF status. Refresh data and date together.
+- `src/data/trail-results.json`: verified UTMB results snapshot retrieved October 4, 2026, including DNF status. Refresh data and date together.
 - `src/data/trail-social.ts`: confirmed TikTok account and public follower/like counts observed October 11, 2026. Refresh counts and date together; likes are cumulative across the account. The local AVIF preparation cover links out to its original post without an embed.
 - `TRAIL-AUDIT.md`: earlier trail positioning audit and content needs for brand outreach; current appearance is documented in the design files above.
 - `public/data/github.json`: dated GitHub contribution snapshot refreshed by `npm run github:update` and before `npm run build`. The Pages workflow refreshes and redeploys every four hours and on pushes to `main`. `reportedTotal` is the profile headline; `total` sums visible daily values and may differ. Failed or incomplete responses stop the build without replacing the previous snapshot.

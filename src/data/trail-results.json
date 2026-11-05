@@ -2,28 +2,6 @@
     "profileUrl": "https://utmb.world/fr/runner/7379898.enzo.gubbiotti",
     "retrievedAt": "2026-10-04",
     "athlete": "Enzo Gubbiotti",
-    "indexes": [
-        {
-            "piCategory": "general",
-            "index": 587
-        },
-        {
-            "piCategory": "20k",
-            "index": 589
-        },
-        {
-            "piCategory": "50k",
-            "index": 519
-        },
-        {
-            "piCategory": "100k",
-            "index": 504
-        },
-        {
-            "piCategory": "100m",
-            "index": null
-        }
-    ],
     "results": [
         {
             "dateIso": "2026-10-10",

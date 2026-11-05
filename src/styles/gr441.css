@@ -272,7 +272,9 @@
     color: var(--trail-muted);
 }
 .gr-step-defined .gr-step-number {
-    color: var(--trail-orange);
+    /* Orange darkened (light theme) or lightened (dark theme) towards the ink colour
+       to meet WCAG AA contrast on the paper background (5.2:1 in light theme). */
+    color: color-mix(in srgb, var(--trail-orange) 60%, var(--trail-ink));
 }
 .gr-step-title {
     display: flex;

@@ -197,17 +197,17 @@ const contactHref = `${pagePath}#contact`;
             >
                 <Icon name={isTrail ? 'mountain' : 'github'} />
             </a>
+            <a class="floating-contact" href={sitePath(contactHref)}>
+                <Icon name="chat" size={17} />{' '}
+                {isTrail
+                    ? isFrench
+                        ? 'Partenariats'
+                        : 'Partnerships'
+                    : isFrench
+                      ? 'On échange ?'
+                      : "Let's talk"}
+            </a>
         </footer>
-        <a class="floating-contact" href={sitePath(contactHref)}>
-            <Icon name="chat" size={17} />{' '}
-            {isTrail
-                ? isFrench
-                    ? 'Partenariats'
-                    : 'Partnerships'
-                : isFrench
-                  ? 'On échange ?'
-                  : "Let's talk"}
-        </a>
         <script>
             const isFrench = document.documentElement.lang === 'fr';
             const button = document.querySelector<HTMLButtonElement>('#theme-toggle');

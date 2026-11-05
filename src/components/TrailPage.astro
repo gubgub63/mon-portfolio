@@ -256,11 +256,7 @@ const projectNames: Record<string, string> = {
             </div>
             <div class="project-panels">
                 {goals.map((goal) => (
-                    <article
-                        class="project-panel"
-                        id={goal.id}
-                        aria-labelledby={`${goal.id}-title`}
-                    >
+                    <div class="project-panel" id={goal.id} aria-labelledby={`${goal.id}-title`}>
                         <div class="project-landscape">
                             {goal.image && (
                                 <img
@@ -308,7 +304,7 @@ const projectNames: Record<string, string> = {
                                 <Icon name="arrow" size={20} />
                             </a>
                         </div>
-                    </article>
+                    </div>
                 ))}
             </div>
         </div>

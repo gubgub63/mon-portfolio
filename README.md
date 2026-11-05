@@ -14,7 +14,7 @@ npm run preview
 ## Routes and design
 
 - `/` and `/fr/`: developer portfolio, using `src/layouts/Layout.astro` and `src/styles/global.css`. Its narrow monochrome composition and GitHub avatar pixel effect remain independent of trail styling.
-- `/trail/` and `/fr/trail/`: trail portfolio, using `src/components/TrailPage.astro`, `src/layouts/TrailLayout.astro` and `src/styles/trail.css`. Name-first identity, an editorial name-first composition with a central personal portrait, three biographical chapters, an interactive 3D GR441 route, an accessible project explorer, verified results and partnership contact.
+- `/trail/` and `/fr/trail/`: trail portfolio. French is the default: the developer header's “Trail” switch always opens `/fr/trail/` and `hreflang="x-default"` points there; `/trail/` remains published for English readers. The trail portfolio uses `src/components/TrailPage.astro`, `src/layouts/TrailLayout.astro` and `src/styles/trail.css`. Name-first identity, an editorial name-first composition with a central personal portrait, three biographical chapters, an interactive 3D GR441 route, an accessible project explorer, verified results and partnership contact.
 - `DESIGN.md`: both design systems, with unprefixed developer tokens and `trail-` tokens scoped to their respective routes. `.impeccable/design.json` holds motion, breakpoints and component previews.
 - `.impeccable/trail.md`: current trail composition, progressive enhancement, source policy and responsive behavior. `.impeccable/surfaces/src-components-trailpage-astro.md`: approved redesign direction.
 - `src/assets/fonts/`: self-hosted Manrope 400/700, with its OFL license. Trail uses font swapping and preloads the regular face.

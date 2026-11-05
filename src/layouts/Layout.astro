@@ -20,6 +20,9 @@ const isTrail = mode === 'trail';
 const isFrench = lang === 'fr';
 const homePath = isFrench ? '/fr/' : '/';
 const trailPath = isFrench ? '/fr/trail/' : '/trail/';
+/** The trail world defaults to French: the header "Trail" switch always opens /fr/trail/.
+ * /trail/ stays published (EN toggle, hreflang, sitemap) so existing English URLs keep working. */
+const defaultTrailPath = '/fr/trail/';
 const pagePath = isTrail ? trailPath : homePath;
 const navigation = isTrail
     ? [
@@ -49,6 +52,11 @@ const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astr
         <link rel="canonical" href={absoluteUrl(pagePath)} />
         <link rel="alternate" hreflang="en" href={absoluteUrl(isTrail ? '/trail/' : '/')} />
         <link rel="alternate" hreflang="fr" href={absoluteUrl(isTrail ? '/fr/trail/' : '/fr/')} />
+        <link
+            rel="alternate"
+            hreflang="x-default"
+            href={absoluteUrl(isTrail ? defaultTrailPath : '/')}
+        />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <title>{title}</title>
         <script is:inline>
@@ -85,7 +93,11 @@ const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astr
                         <a href={sitePath(homePath)} aria-current={!isTrail ? 'page' : undefined}>
                             <Icon name="code" size={14} /> {isFrench ? 'Développeur' : 'Developer'}
                         </a>
-                        <a href={sitePath(trailPath)} aria-current={isTrail ? 'page' : undefined}>
+                        <a
+                            href={sitePath(isTrail ? trailPath : defaultTrailPath)}
+                            hreflang={isTrail ? undefined : 'fr'}
+                            aria-current={isTrail ? 'page' : undefined}
+                        >
                             <Icon name="mountain" size={14} /> Trail
                         </a>
                     </div>

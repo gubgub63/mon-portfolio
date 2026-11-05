@@ -34,6 +34,8 @@ const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astr
         <link rel="canonical" href={absoluteUrl(pagePath)} />
         <link rel="alternate" hreflang="en" href={absoluteUrl(englishPath)} />
         <link rel="alternate" hreflang="fr" href={absoluteUrl(frenchPath)} />
+        <!-- The trail world defaults to French. -->
+        <link rel="alternate" hreflang="x-default" href={absoluteUrl(frenchPath)} />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <link rel="preload" href={displayFont} as="font" type="font/ttf" crossorigin />
         <title>{title}</title>

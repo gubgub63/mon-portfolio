@@ -51,7 +51,7 @@ const {
         padding: 0;
         overflow: hidden;
         isolation: isolate;
-        border: 2px solid var(--portrait-border, #d1d5db);
+        border: 2px solid var(--portrait-border, var(--border-strong, #c8cdd6));
         border-radius: 50%;
         background: #e5e7eb;
         cursor: pointer;
@@ -87,7 +87,7 @@ const {
     }
     :global([data-theme='dark']) .portrait,
     :global(.dark) .portrait {
-        --portrait-border: #4b5563;
+        --portrait-border: var(--border-strong, #3a404d);
     }
     @media (min-width: 640px) {
         .portrait {

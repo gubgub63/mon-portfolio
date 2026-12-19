@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
 import PixelPortrait from './PixelPortrait.astro';
-import { profile, experience, education, stack, projects } from '../data/profile';
+import { openSource } from '../data/open-source';
+import { education, experience, profile, projects, stack } from '../data/profile';
 import { sitePath } from '../lib/paths';
 
 interface Props {
@@ -12,128 +13,111 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const email = profile.email;
-const featured = projects.filter((project) => project.featured);
-const projectCards = projects.filter((project) => !project.featured);
-const stackGroups = [...stack.core, { label: stack.exploring.label, items: stack.exploring.items }];
-const techColor: Record<string, string> = {
-    React: '#149eca',
-    Angular: '#d32f49',
-    Vue: '#25986b',
-    Astro: '#b047c8',
-    PHP: '#787cb5',
-    Java: '#d08035',
-    WordPress: '#21759b',
-    WooCommerce: '#96588a',
-    Python: '#387bab',
-    Docker: '#2496ed',
-    Git: '#f05032',
-    TypeScript: '#3178c6',
-};
+const featuredProjects = projects.filter((project) => project.featured);
+const secondaryProjects = projects.filter((project) => !project.featured);
+const showOpenSource = openSource.maintained.length > 0 || openSource.mergedPrs.length > 0;
+const cvUrl = profile.cv[lang] || profile.cv.en || profile.cv.fr;
 const copy = {
     en: {
         role: 'Full-Stack Developer',
-        roleFocus: '— Web & E-commerce',
-        introStart:
-            "I'm a full-stack developer building web applications and e-commerce experiences with",
-        introEnd:
-            "Currently at Accenture, I'm also exploring data engineering and building tools inspired by life on the trails.",
-        viewExperience: 'View my experience',
+        roleFocus: 'Web & e-commerce',
+        intro: 'Full-stack developer at Accenture. I build web applications and e-commerce experiences, and I am exploring data engineering.',
+        status: 'Current',
+        contactCta: 'Contact me',
+        githubCta: 'GitHub',
         experience: 'Experience',
-        viewDetails: 'View details',
-        featured: 'Featured Work',
-        personal: 'Personal project',
-        exploreProject: 'Explore project',
-        selectProject: 'Show project',
-        projects: 'Projects',
-        platform: 'Full-stack platform',
-        viewRepository: 'View repository',
-        exploreAll: 'Explore all projects',
-        technologies: 'Technologies',
-        viewAll: 'View all',
-        pauseAnimation: 'Pause animation',
-        playAnimation: 'Play animation',
-        showLess: 'Show less',
-        frontend: 'Frontend technologies',
-        backend: 'Backend technologies',
-        tools: 'Tools and e-commerce',
         education: 'Education',
+        projects: 'Projects',
+        featuredLabel: 'Featured · Mobile & web',
+        visitSite: 'Visit nourino.com',
+        exploreAll: 'All repositories on GitHub',
+        caseStudy: 'Technical notes',
+        problem: 'Problem',
+        architecture: 'Architecture',
+        tradeoffs: 'Trade-offs',
+        outcome: 'Outcome',
+        stack: 'Stack',
+        stackCore: 'Core · Production',
         outside: 'Outside the IDE',
         outsideCopy:
-            "Away from the keyboard, you'll find me on the trails. The climbs, the quiet, and the long runs give me a fresh perspective — and inspire the tools I build when I'm back.",
+            'Away from the keyboard, I run on the trails. That practice lives in a separate journal.',
         trailRunning: 'Trail running',
         ultraTrail: 'Ultra-trail',
-        outdoors: 'The outdoors',
-        exploreTrail: 'Explore my trail side',
-        nextPhoto: 'Show next trail inspiration photograph',
-        photoHint: 'A little perspective',
-        contactTitle: "Let's work together.",
+        exploreTrail: 'Open the trail journal',
+        contactTitle: 'Contact',
         contactCopy:
-            "Have a web project in mind or a technical challenge? I'd love to hear about it. Let's start a conversation.",
-        findGithub: 'Find me on GitHub',
-        findLinkedin: 'Connect on LinkedIn',
-        since: 'Since',
+            'If you have a web project or a technical problem to discuss, write to me and we can start from there.',
+        copy: 'Copy',
+        copied: 'Copied',
+        copyEmail: 'Copy email address',
+        cvLabel: 'CV / Resume',
+        cvAction: 'PDF · Download',
+        osMaintained: 'Maintained repositories',
+        osMergedPrs: 'Merged pull requests',
         portraitToggle: 'Toggle portrait color',
+        present: 'Present',
     },
     fr: {
         role: 'Développeur full-stack',
-        roleFocus: '— Applications web et e-commerce',
-        introStart: 'Je conçois des applications web et des sites e-commerce avec :',
-        introEnd:
-            "Aujourd'hui, je travaille chez Accenture. J'explore aussi le Data engineering et je développe des outils inspirés par le trail.",
-        viewExperience: 'Voir mon parcours',
+        roleFocus: 'Web et e-commerce',
+        intro: 'Développeur full-stack chez Accenture. Je conçois des applications web et des sites e-commerce, et j’explore le data engineering.',
+        status: 'En poste',
+        contactCta: 'Me contacter',
+        githubCta: 'GitHub',
         experience: 'Parcours',
-        viewDetails: 'Voir le détail',
-        featured: 'Projets sélectionnés',
-        personal: 'Projet personnel',
-        exploreProject: 'Découvrir le projet',
-        selectProject: 'Afficher le projet',
-        projects: 'Projets',
-        platform: 'Plateforme web',
-        viewRepository: 'Voir le code sur GitHub',
-        exploreAll: 'Voir tous les projets',
-        technologies: 'Technologies',
-        viewAll: 'Tout voir',
-        pauseAnimation: "Mettre l'animation en pause",
-        playAnimation: "Relancer l'animation",
-        showLess: 'Voir moins',
-        frontend: 'Développement frontend',
-        backend: 'Développement backend',
-        tools: 'Outils et e-commerce',
         education: 'Formation',
+        projects: 'Projets',
+        featuredLabel: 'Projet phare · Mobile & web',
+        visitSite: 'Visiter nourino.com',
+        exploreAll: 'Tous les dépôts sur GitHub',
+        caseStudy: 'Notes techniques',
+        problem: 'Problème',
+        architecture: 'Architecture',
+        tradeoffs: 'Arbitrages',
+        outcome: 'Résultat',
+        stack: 'Stack',
+        stackCore: 'Core · Au quotidien',
         outside: 'En dehors du code',
         outsideCopy:
-            'Quand je quitte le clavier, je chausse les baskets et je pars sur les sentiers. Les montées, le calme et les longues sorties me changent les idées et nourrissent aussi les projets que je développe.',
+            'Quand je quitte le clavier, je cours sur les sentiers. Cette pratique a son propre carnet.',
         trailRunning: 'Trail',
         ultraTrail: 'Ultra-trail',
-        outdoors: 'Plein air',
-        exploreTrail: 'Découvrir mon univers trail',
-        nextPhoto: 'Afficher la photo de trail suivante',
-        photoHint: 'Une bouffée de grand air',
-        contactTitle: 'Un projet en tête ?',
+        exploreTrail: 'Ouvrir le carnet trail',
+        contactTitle: 'Contact',
         contactCopy:
-            "Vous avez un projet web ou un défi technique ? Écrivez-moi, je serai ravi d'en parler.",
-        findGithub: 'Retrouvez-moi sur GitHub',
-        findLinkedin: 'Échangeons sur LinkedIn',
-        since: 'Depuis',
+            'Si vous avez un projet web ou un problème technique à discuter, écrivez-moi et nous pourrons partir de là.',
+        copy: 'Copier',
+        copied: 'Copié',
+        copyEmail: 'Copier l’adresse e-mail',
+        cvLabel: 'CV',
+        cvAction: 'PDF · Télécharger',
+        osMaintained: 'Dépôts maintenus',
+        osMergedPrs: 'Pull requests mergées',
         portraitToggle: 'Basculer la couleur du portrait',
+        present: 'Présent',
     },
 }[lang];
-const projectSummary = (project: (typeof projects)[number]) => project.summary[lang];
-const projectDescription = (project: (typeof projects)[number]) => project.description[lang];
-const projectTitle = (project: (typeof projects)[number]) => project.title[lang];
-const projectHref = (project: (typeof projects)[number]) => project.website || project.repo || '';
-/** "September 2026" / "septembre 2026": month and year in full words. */
-const formatStart = ({ month, year }: { month: number; year: number }) =>
+
+const formatMonth = ({ month, year }: { month: number; year: number }) =>
     new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
-        month: 'long',
+        month: 'short',
         year: 'numeric',
         timeZone: 'UTC',
     }).format(new Date(Date.UTC(year, month - 1, 1)));
-const periodLabel = (item: (typeof experience)[number]) =>
-    item.start ? `${copy.since} ${formatStart(item.start)}` : item.period?.[lang] || '';
-const contactLinks = [
-    { href: profile.linkedin, icon: 'linkedin', label: copy.findLinkedin, value: 'LinkedIn' },
-].filter((link) => link.href);
+
+const periodLabel = (item: (typeof experience)[number]) => {
+    if (item.start && item.current) return `${formatMonth(item.start)} — ${copy.present}`;
+    if (item.start && item.end) return `${formatMonth(item.start)} — ${formatMonth(item.end)}`;
+    if (item.start) return formatMonth(item.start);
+    return item.period?.[lang] || '';
+};
+
+const nourinoAlts = fr
+    ? ['Journal Nourino', 'Analyse d’un repas Nourino', 'Statistiques Nourino']
+    : ['Nourino food journal', 'Nourino meal analysis', 'Nourino statistics'];
+
+let sectionNumber = 0;
+const nextIndex = () => String(++sectionNumber).padStart(2, '0');
 ---
 
 <Layout
@@ -153,6 +137,10 @@ const contactLinks = [
             />
             <div>
                 <h1>{profile.name}</h1>
+                <p class="hero-status">
+                    {copy.status} · {experience.find((item) => item.current)?.company} ·{' '}
+                    {profile.location}
+                </p>
                 <div class="socials">
                     <a
                         href={profile.github}
@@ -160,462 +148,458 @@ const contactLinks = [
                         rel="noreferrer"
                         aria-label={fr ? 'Profil GitHub' : 'GitHub profile'}
                     >
-                        <Icon name="github" size={20} />
+                        <Icon name="github" size={18} />
                     </a>
+                    {profile.linkedin && (
+                        <a
+                            href={profile.linkedin}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label="LinkedIn"
+                        >
+                            <Icon name="linkedin" size={18} />
+                        </a>
+                    )}
                     <a href={`mailto:${email}`} aria-label={fr ? 'Écrire à Enzo' : 'Email Enzo'}>
-                        <Icon name="mail" size={20} />
+                        <Icon name="mail" size={18} />
                     </a>
+                    {cvUrl && (
+                        <a
+                            href={sitePath(cvUrl)}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={copy.cvLabel}
+                        >
+                            <Icon name="file-text" size={18} />
+                        </a>
+                    )}
                 </div>
             </div>
         </div>
         <h2 class="hero-role">
             {copy.role} <span>{copy.roleFocus}</span>
         </h2>
-        <p class="intro">
-            {copy.introStart}{' '}
-            <span class="tech-list">
-                <span class="inline-tech">
-                    <Icon name="code" size={13} /> Java
-                </span>{' '}
-                <span class="inline-tech">
-                    <Icon name="code" size={13} /> Angular
-                </span>{' '}
-                <span class="inline-tech">
-                    <Icon name="code" size={13} /> PHP
-                </span>{' '}
-                <span class="inline-tech">
-                    <Icon name="code" size={13} /> WordPress
-                </span>
-            </span>
-            {copy.introEnd}
-        </p>
-        <a class="button primary" href="#experience">
-            {copy.viewExperience} <Icon name="chevron" size={14} />
-        </a>
-    </section>
-    <section id="experience" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.experience}</h2>
-            <button
-                class="text-link"
-                id="experience-toggle"
-                aria-expanded="false"
-                aria-controls="experience-list"
-            >
-                {copy.viewDetails} <Icon name="chevron" size={14} />
-            </button>
+        <p class="intro">{copy.intro}</p>
+        <div class="hero-actions">
+            <a class="button primary" href="#contact">
+                {copy.contactCta}
+            </a>
+            <a class="button" href={profile.github} target="_blank" rel="noreferrer">
+                {copy.githubCta} <Icon name="arrow" size={13} />
+            </a>
         </div>
-        <div class="timeline" id="experience-list">
+    </section>
+
+    <section id="experience" class="dev-section" data-reveal>
+        <div class="section-heading">
+            <div class="section-title-group">
+                <span class="section-index" aria-hidden="true">
+                    {nextIndex()}
+                </span>
+                <h2>{copy.experience}</h2>
+            </div>
+        </div>
+        <div class="timeline">
             {experience.map((item) => (
                 <article class="timeline-row">
-                    <p class="period">{periodLabel(item)}</p>
-                    <div>
-                        <h3>{item.role[lang]}</h3>
-                        <p class="company">{item.company}</p>
-                        <p class="subtle">
+                    <p class="period">
+                        {item.current && <span class="status-dot" aria-hidden="true" />}
+                        <span>{periodLabel(item)}</span>
+                    </p>
+                    <div class="timeline-body">
+                        <div class="timeline-header">
+                            <h3>{item.role[lang]}</h3>
+                            <span class="timeline-org">{item.company}</span>
+                        </div>
+                        <p class="timeline-meta">
                             {item.contract[lang]}
                             {item.location ? ` · ${item.location}` : ''}
                         </p>
-                        <p class="experience-detail" hidden>
-                            {item.summary[lang]}
-                        </p>
-                    </div>
-                </article>
-            ))}
-        </div>
-    </section>
-    <section id="highlights" data-reveal>
-        <div class="section-heading">
-            <h2 id="featured-heading">{copy.featured}</h2>
-        </div>
-        <div class="featured-gallery" role="group" aria-labelledby="featured-heading">
-            {featured.map((project, index) => (
-                <article
-                    class:list={['featured-panel', { active: index === 0 }]}
-                    data-featured-panel={project.slug}
-                >
-                    <div class="featured-media">
-                        {project.featureImages ? (
-                            <div class="nourino-screens">
-                                {project.featureImages.map((image, imageIndex) => (
-                                    <img
-                                        src={sitePath(image)}
-                                        alt={
-                                            fr
-                                                ? [
-                                                      'Journal Nourino',
-                                                      'Analyse d’un repas Nourino',
-                                                      'Statistiques Nourino',
-                                                  ][imageIndex]
-                                                : [
-                                                      'Nourino food journal',
-                                                      'Nourino meal analysis',
-                                                      'Nourino statistics',
-                                                  ][imageIndex]
-                                        }
-                                        width="1206"
-                                        height="2622"
-                                        loading="lazy"
-                                    />
+                        <p class="timeline-summary">{item.summary[lang]}</p>
+                        {item.highlights[lang].length > 0 && (
+                            <ul class="timeline-highlights">
+                                {item.highlights[lang].map((point) => (
+                                    <li>{point}</li>
+                                ))}
+                            </ul>
+                        )}
+                        {item.technologies.length > 0 && (
+                            <div class="inline-meta-tags">
+                                {item.technologies.map((tech) => (
+                                    <span>{tech}</span>
                                 ))}
                             </div>
-                        ) : (
-                            <img
-                                src={sitePath(
-                                    project.featureImage || '/images/trail-mountains.jpg',
-                                )}
-                                alt={projectTitle(project)}
-                                width="1440"
-                                height="1000"
-                                loading="lazy"
-                            />
-                        )}
-                    </div>
-                    <button
-                        class="featured-select"
-                        type="button"
-                        data-featured-select
-                        aria-label={`${copy.selectProject}: ${projectTitle(project)}`}
-                        aria-controls={`featured-content-${project.slug}`}
-                        aria-pressed={index === 0}
-                    ></button>
-                    <div class="featured-shade"></div>
-                    <div class="featured-collapsed" aria-hidden={index === 0 ? 'true' : undefined}>
-                        <strong>{projectTitle(project)}</strong>
-                        <span>{copy.personal}</span>
-                    </div>
-                    <div
-                        class="featured-content"
-                        id={`featured-content-${project.slug}`}
-                        aria-hidden={index === 0 ? undefined : 'true'}
-                    >
-                        <span class="feature-type">{copy.personal}</span>
-                        <h3>{projectTitle(project)}</h3>
-                        <p>{projectSummary(project)}</p>
-                        {projectHref(project) && (
-                            <a
-                                class="feature-link"
-                                href={projectHref(project)}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {copy.exploreProject} <Icon name="arrow" size={14} />
-                            </a>
                         )}
                     </div>
                 </article>
             ))}
         </div>
-    </section>
-    <section id="projects" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.projects}</h2>
-        </div>
-        <div class="project-grid">
-            {projectCards.map((project) => (
-                <article class="project-card">
-                    {projectHref(project) ? (
-                        <a
-                            href={projectHref(project)}
-                            class:list={['project-visual', `project-visual-${project.slug}`]}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={
-                                fr
-                                    ? `Voir ${projectTitle(project)}`
-                                    : `Explore ${projectTitle(project)}`
-                            }
-                        >
-                            <Icon name="code" size={34} />
-                            <span>{projectTitle(project)}</span>
-                        </a>
-                    ) : (
-                        <div class:list={['project-visual', `project-visual-${project.slug}`]}>
-                            <Icon name="code" size={34} />
-                            <span>{projectTitle(project)}</span>
-                        </div>
-                    )}
-                    <div class="project-copy">
-                        <h3>
-                            {projectHref(project) ? (
-                                <a href={projectHref(project)} target="_blank" rel="noreferrer">
-                                    {projectTitle(project)}
-                                </a>
-                            ) : (
-                                projectTitle(project)
+        <div id="education" class="sub-block">
+            <h3 class="sub-heading">{copy.education}</h3>
+            <div class="timeline">
+                {education.map((item) => (
+                    <article class="timeline-row">
+                        <p class="period">{item.year ? String(item.year) : item.period[lang]}</p>
+                        <div class="timeline-body">
+                            <div class="timeline-header">
+                                <h3>{item.degree[lang]}</h3>
+                            </div>
+                            <p class="timeline-meta">{item.subtitle[lang]}</p>
+                            {item.institution && (
+                                <p class="timeline-meta">{item.institution[lang]}</p>
                             )}
-                        </h3>
-                        <p class="project-role">
-                            {project.slug === 'dansenity' ? copy.platform : copy.personal}
-                        </p>
-                        <p>{projectDescription(project)}</p>
-                        <div class="project-tech">
-                            {project.technologies.slice(0, 3).map((t) => (
-                                <span>{t}</span>
-                            ))}
+                            <p class="timeline-summary">{item.detail[lang]}</p>
                         </div>
-                        {project.repo && (
-                            <a
-                                class="project-link"
-                                href={project.repo}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {copy.viewRepository} <Icon name="arrow" size={13} />
-                            </a>
-                        )}
-                    </div>
-                </article>
-            ))}
-        </div>
-        <a
-            class="button all-projects"
-            href={`${profile.github}?tab=repositories`}
-            target="_blank"
-            rel="noreferrer"
-        >
-            {copy.exploreAll} <Icon name="chevron" size={15} />
-        </a>
-    </section>
-    <section id="technologies" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.technologies}</h2>
-            <button
-                id="tech-toggle"
-                class="text-link"
-                aria-expanded="false"
-                aria-controls="all-technologies"
-            >
-                {copy.viewAll} <Icon name="chevron" size={14} />
-            </button>
-        </div>
-        <button id="motion-toggle" class="text-link motion-toggle" aria-pressed="false">
-            {copy.pauseAnimation}
-        </button>
-        <div class="tech-marquees">
-            {[
-                stack.core[0].items,
-                [...stack.core[1].items, 'Python', 'SQL'],
-                ['Git', 'Docker', ...stack.core[2].items],
-            ].map((items, row) => (
-                <div class="marquee" aria-label={[copy.frontend, copy.backend, copy.tools][row]}>
-                    <div class:list={['marquee-track', { reverse: row === 1 }]}>
-                        {[0, 1].map((copyIndex) => (
-                            <div
-                                class="marquee-group"
-                                aria-hidden={copyIndex === 1 ? 'true' : undefined}
-                            >
-                                {items.map((t) => (
-                                    <span class="tech-chip">
-                                        <span style={`color:${techColor[t] || 'var(--muted)'}`}>
-                                            <Icon name="code" size={14} />
-                                        </span>
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ))}
-        </div>
-        <div id="all-technologies" class="all-technologies" hidden>
-            {stackGroups.map((group) => (
-                <div>
-                    <h3>{group.label[lang]}</h3>
-                    <p>{group.items.join(' · ')}</p>
-                </div>
-            ))}
-        </div>
-    </section>
-    <section id="education" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.education}</h2>
-        </div>
-        {education.map((item) => (
-            <div class="timeline-row">
-                <p class="period">{item.year ? String(item.year) : item.period[lang]}</p>
-                <div>
-                    <h3>{item.degree[lang]}</h3>
-                    <p class="subtle">{item.subtitle[lang]}</p>
-                    {item.institution && <p class="subtle">{item.institution[lang]}</p>}
-                    <p class="subtle">{item.detail[lang]}</p>
-                </div>
-            </div>
-        ))}
-    </section>
-    <section id="outside" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.outside}</h2>
-        </div>
-        <div class="outside-grid">
-            <div>
-                <p class="body-copy">{copy.outsideCopy}</p>
-                <div class="interest-tags">
-                    <span>{copy.trailRunning}</span>
-                    <span>{copy.ultraTrail}</span>
-                    <span>{copy.outdoors}</span>
-                </div>
-                <a class="text-link trail-entry" href={sitePath(fr ? '/fr/trail/' : '/trail/')}>
-                    {copy.exploreTrail} <Icon name="arrow" size={15} />
-                </a>
-            </div>
-            <button class="photo-stack" aria-label={copy.nextPhoto}>
-                <img
-                    src={sitePath('/images/trail-forest.jpg')}
-                    alt={fr ? 'Une forêt paisible en montagne' : 'A quiet forest in the mountains'}
-                    width="224"
-                    height="224"
-                    loading="lazy"
-                />
-                <img
-                    src={sitePath('/images/trail-hiking.jpg')}
-                    alt={
-                        fr
-                            ? 'Randonneurs sur un sentier de montagne'
-                            : 'Hikers following a mountain trail'
-                    }
-                    width="224"
-                    height="224"
-                    loading="lazy"
-                />
-                <img
-                    src={sitePath('/images/trail-mountains.jpg')}
-                    alt={fr ? 'Sommets au-dessus des sentiers' : 'Mountain peaks above the trails'}
-                    width="224"
-                    height="224"
-                    loading="lazy"
-                />
-                <span class="photo-hint">
-                    {copy.photoHint} <Icon name="arrow" size={12} />
-                </span>
-            </button>
-        </div>
-    </section>
-    <section id="contact" data-reveal>
-        <div class="section-heading">
-            <h2>{copy.contactTitle}</h2>
-        </div>
-        <div class="contact-grid">
-            <p class="body-copy">{copy.contactCopy}</p>
-            <div class="contact-links">
-                <a class="contact-card" href={`mailto:${email}`}>
-                    <span class="contact-icon">
-                        <Icon name="mail" />
-                    </span>
-                    <span>
-                        <small>Email</small>
-                        <span>{email}</span>
-                    </span>
-                    <Icon name="chevron" size={16} />
-                </a>
-                <a class="contact-card" href={profile.github} target="_blank" rel="noreferrer">
-                    <span class="contact-icon">
-                        <Icon name="github" />
-                    </span>
-                    <span>
-                        <small>{copy.findGithub}</small>
-                        <span>@{profile.handle}</span>
-                    </span>
-                    <Icon name="arrow" size={16} />
-                </a>
-                {contactLinks.map((link) => (
-                    <a class="contact-card" href={link.href} target="_blank" rel="noreferrer">
-                        <span class="contact-icon">
-                            <Icon name={link.icon} />
-                        </span>
-                        <span>
-                            <small>{link.label}</small>
-                            <span>{link.value}</span>
-                        </span>
-                        <Icon name="arrow" size={16} />
-                    </a>
+                    </article>
                 ))}
             </div>
         </div>
     </section>
+
+    <section id="projects" class="dev-section" data-reveal>
+        <div class="section-heading">
+            <div class="section-title-group">
+                <span class="section-index" aria-hidden="true">
+                    {nextIndex()}
+                </span>
+                <h2>{copy.projects}</h2>
+            </div>
+            <a
+                class="text-link"
+                href={`${profile.github}?tab=repositories`}
+                target="_blank"
+                rel="noreferrer"
+            >
+                {copy.exploreAll} <Icon name="arrow" size={13} />
+            </a>
+        </div>
+
+        {featuredProjects.map((project) => (
+            <article class="project-featured">
+                <div class="project-featured-copy">
+                    <span class="mono-kicker">{copy.featuredLabel}</span>
+                    <h3>{project.title[lang]}</h3>
+                    <p class="project-lead">{project.summary[lang]}</p>
+                    <p class="project-desc">{project.description[lang]}</p>
+                    <div class="inline-meta-tags">
+                        {project.technologies.map((tech) => (
+                            <span>{tech}</span>
+                        ))}
+                    </div>
+                    {project.caseStudy && (
+                        <details class="case-study">
+                            <summary>{copy.caseStudy}</summary>
+                            <dl>
+                                <div>
+                                    <dt>{copy.problem}</dt>
+                                    <dd>{project.caseStudy.problem[lang]}</dd>
+                                </div>
+                                <div>
+                                    <dt>{copy.architecture}</dt>
+                                    <dd>{project.caseStudy.architecture[lang]}</dd>
+                                </div>
+                                <div>
+                                    <dt>{copy.tradeoffs}</dt>
+                                    <dd>{project.caseStudy.tradeoffs[lang]}</dd>
+                                </div>
+                                <div>
+                                    <dt>{copy.outcome}</dt>
+                                    <dd>{project.caseStudy.outcome[lang]}</dd>
+                                </div>
+                            </dl>
+                        </details>
+                    )}
+                    <div class="project-actions">
+                        {project.website && (
+                            <a
+                                class="button primary sm"
+                                href={project.website}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {copy.visitSite} <Icon name="arrow" size={13} />
+                            </a>
+                        )}
+                        {project.repo && (
+                            <a
+                                class="button sm"
+                                href={project.repo}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                GitHub <Icon name="arrow" size={13} />
+                            </a>
+                        )}
+                    </div>
+                </div>
+                {project.featureImages && (
+                    <div class="project-featured-media">
+                        <div class="nourino-stage">
+                            {project.featureImages.map((image, index) => (
+                                <img
+                                    src={sitePath(image)}
+                                    alt={nourinoAlts[index]}
+                                    width="1206"
+                                    height="2622"
+                                    loading="lazy"
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </article>
+        ))}
+
+        <div class="project-list">
+            {secondaryProjects.map((project) => {
+                const href = project.website || project.repo;
+                return (
+                    <article class="project-item">
+                        <div class="project-item-head">
+                            <h3>
+                                {href ? (
+                                    <a href={href} target="_blank" rel="noreferrer">
+                                        {project.title[lang]}
+                                    </a>
+                                ) : (
+                                    project.title[lang]
+                                )}
+                            </h3>
+                            {project.year && <span class="mono-meta">{project.year}</span>}
+                        </div>
+                        <p class="project-desc">{project.description[lang]}</p>
+                        <div class="project-item-foot">
+                            <div class="inline-meta-tags">
+                                {project.technologies.map((tech) => (
+                                    <span>{tech}</span>
+                                ))}
+                            </div>
+                            {project.repo && (
+                                <a
+                                    class="project-ext"
+                                    href={project.repo}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    GitHub <Icon name="arrow" size={12} />
+                                </a>
+                            )}
+                        </div>
+                    </article>
+                );
+            })}
+        </div>
+    </section>
+
+    {showOpenSource && (
+        <section id="open-source" class="dev-section" data-reveal>
+            <div class="section-heading">
+                <div class="section-title-group">
+                    <span class="section-index" aria-hidden="true">
+                        {nextIndex()}
+                    </span>
+                    <h2>Open Source</h2>
+                </div>
+                <a class="text-link" href={profile.github} target="_blank" rel="noreferrer">
+                    @{profile.handle} <Icon name="arrow" size={13} />
+                </a>
+            </div>
+            {openSource.maintained.length > 0 && (
+                <div class="os-group">
+                    <h3 class="sub-heading">{copy.osMaintained}</h3>
+                    <div class="os-maintained-grid">
+                        {openSource.maintained.map((repo) => (
+                            <a
+                                class="os-repo-card"
+                                href={repo.url}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                <div class="os-repo-head">
+                                    <span class="os-repo-name">{repo.repo}</span>
+                                    <span class="os-badge">{repo.role[lang]}</span>
+                                </div>
+                                <p>{repo.description[lang]}</p>
+                                <div class="os-repo-foot">
+                                    <span>{repo.language}</span>
+                                    <Icon name="arrow" size={13} />
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
+            {openSource.mergedPrs.length > 0 && (
+                <div class="os-group">
+                    <h3 class="sub-heading">{copy.osMergedPrs}</h3>
+                    <ul class="os-pr-list">
+                        {openSource.mergedPrs.map((pr) => (
+                            <li>
+                                <a class="os-pr-row" href={pr.url} target="_blank" rel="noreferrer">
+                                    <span class="os-pr-ref">
+                                        <Icon name="git-merge" size={14} />
+                                        {pr.repo}#{pr.number}
+                                    </span>
+                                    <span class="os-pr-title">{pr.title[lang]}</span>
+                                    <span class="os-pr-date">
+                                        {pr.mergedAt} <Icon name="arrow" size={12} />
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </section>
+    )}
+
+    <section id="stack" class="dev-section" data-reveal>
+        <span id="technologies"></span>
+        <div class="section-heading">
+            <div class="section-title-group">
+                <span class="section-index" aria-hidden="true">
+                    {nextIndex()}
+                </span>
+                <h2>{copy.stack}</h2>
+            </div>
+        </div>
+        <div class="stack-tier stack-core">
+            <p class="tier-label">
+                <span class="tier-dot solid" aria-hidden="true" /> {copy.stackCore}
+            </p>
+            <div class="stack-grid">
+                {stack.core.map((group) => (
+                    <div class="stack-category">
+                        <h3>{group.label[lang]}</h3>
+                        <div class="chip-list">
+                            {group.items.map((item) => (
+                                <span class="chip chip-core">{item}</span>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+        <div class="stack-tier stack-exploring">
+            <p class="tier-label">
+                <span class="tier-dot hollow" aria-hidden="true" /> {stack.exploring.label[lang]}
+            </p>
+            <p class="tier-note">{stack.exploring.note[lang]}</p>
+            <div class="chip-list">
+                {stack.exploring.items.map((item) => (
+                    <span class="chip chip-exploring">{item}</span>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="outside" class="dev-section" data-reveal>
+        <div class="section-heading">
+            <div class="section-title-group">
+                <span class="section-index" aria-hidden="true">
+                    {nextIndex()}
+                </span>
+                <h2>{copy.outside}</h2>
+            </div>
+        </div>
+        <p class="body-copy">{copy.outsideCopy}</p>
+        <div class="interest-tags">
+            <span>{copy.trailRunning}</span>
+            <span>{copy.ultraTrail}</span>
+        </div>
+        <a class="text-link trail-entry" href={sitePath(fr ? '/fr/trail/' : '/trail/')}>
+            {copy.exploreTrail} <Icon name="arrow" size={15} />
+        </a>
+    </section>
+
+    <section id="contact" class="dev-section" data-reveal>
+        <div class="section-heading">
+            <div class="section-title-group">
+                <span class="section-index" aria-hidden="true">
+                    {nextIndex()}
+                </span>
+                <h2>{copy.contactTitle}</h2>
+            </div>
+        </div>
+        <p class="body-copy contact-intro">{copy.contactCopy}</p>
+        <div class="contact-cards">
+            <div class="contact-card contact-card-email">
+                <a class="contact-card-main" href={`mailto:${email}`}>
+                    <span class="contact-icon">
+                        <Icon name="mail" size={16} />
+                    </span>
+                    <span class="contact-meta">
+                        <small>Email</small>
+                        <span>{email}</span>
+                    </span>
+                </a>
+                <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-email={email}
+                    data-copy-label={copy.copy}
+                    data-copied-label={copy.copied}
+                    aria-label={copy.copyEmail}
+                >
+                    <span class="copy-icon">
+                        <Icon name="copy" size={14} />
+                    </span>
+                    <span class="check-icon" hidden>
+                        <Icon name="check" size={14} />
+                    </span>
+                    <span data-copy-text>{copy.copy}</span>
+                </button>
+                <span class="sr-only" aria-live="polite" data-copy-status></span>
+            </div>
+            <a class="contact-card" href={profile.github} target="_blank" rel="noreferrer">
+                <span class="contact-icon">
+                    <Icon name="github" size={16} />
+                </span>
+                <span class="contact-meta">
+                    <small>GitHub</small>
+                    <span>@{profile.handle}</span>
+                </span>
+                <Icon name="arrow" size={15} />
+            </a>
+            {profile.linkedin && (
+                <a class="contact-card" href={profile.linkedin} target="_blank" rel="noreferrer">
+                    <span class="contact-icon">
+                        <Icon name="linkedin" size={16} />
+                    </span>
+                    <span class="contact-meta">
+                        <small>LinkedIn</small>
+                        <span>{profile.name}</span>
+                    </span>
+                    <Icon name="arrow" size={15} />
+                </a>
+            )}
+            {cvUrl && (
+                <a class="contact-card" href={sitePath(cvUrl)} target="_blank" rel="noreferrer">
+                    <span class="contact-icon">
+                        <Icon name="file-text" size={16} />
+                    </span>
+                    <span class="contact-meta">
+                        <small>{copy.cvLabel}</small>
+                        <span>{copy.cvAction}</span>
+                    </span>
+                    <Icon name="arrow" size={15} />
+                </a>
+            )}
+        </div>
+    </section>
+    <!-- prettier-ignore -->
     <script>
-        const isFrench = document.documentElement.lang === 'fr';
-        for (const [trigger, target] of [
-            ['experience-toggle', 'experience-list'],
-            ['tech-toggle', 'all-technologies'],
-        ]) {
-            const button = document.getElementById(trigger);
-            const panel = document.getElementById(target);
-            button?.addEventListener('click', () => {
-                const open = button.getAttribute('aria-expanded') !== 'true';
-                button.setAttribute('aria-expanded', String(open));
-                if (target === 'experience-list')
-                    panel
-                        ?.querySelectorAll<HTMLElement>('.experience-detail')
-                        .forEach((el) => (el.hidden = !open));
-                else if (panel) panel.hidden = !open;
-                button.childNodes[0].textContent = open
-                    ? isFrench
-                        ? 'Voir moins '
-                        : 'Show less '
-                    : target === 'experience-list'
-                      ? isFrench
-                          ? 'Voir le détail '
-                          : 'View details '
-                      : isFrench
-                        ? 'Tout voir '
-                        : 'View all ';
-            });
-        }
-        document.getElementById('motion-toggle')?.addEventListener('click', (event) => {
-            const button = event.currentTarget as HTMLButtonElement;
-            const paused = button.getAttribute('aria-pressed') !== 'true';
-            button.setAttribute('aria-pressed', String(paused));
-            button.textContent = paused
-                ? isFrench
-                    ? "Relancer l'animation"
-                    : 'Play animation'
-                : isFrench
-                  ? "Mettre l'animation en pause"
-                  : 'Pause animation';
-            document.querySelector('.tech-marquees')?.classList.toggle('paused', paused);
-        });
-        const panels = document.querySelectorAll<HTMLElement>('.featured-panel');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const selectPanel = (selected: Element) => {
-            panels.forEach((panel) => {
-                const active = panel === selected;
-                panel.classList.toggle('active', active);
-                panel
-                    .querySelector<HTMLButtonElement>('button[data-featured-select]')
-                    ?.setAttribute('aria-pressed', String(active));
-                panel
-                    .querySelector<HTMLElement>('.featured-content')
-                    ?.setAttribute('aria-hidden', String(!active));
-                panel
-                    .querySelector<HTMLElement>('.featured-collapsed')
-                    ?.setAttribute('aria-hidden', String(active));
-            });
-        };
-        panels.forEach((panel) => {
-            const select = () => selectPanel(panel);
-            panel
-                .querySelector<HTMLButtonElement>('button[data-featured-select]')
-                ?.addEventListener('click', select);
-            panel.addEventListener('pointerenter', (event) => {
-                if (event.pointerType !== 'touch') select();
-            });
-            panel.addEventListener('focusin', select);
-            panel.addEventListener('pointermove', (event) => {
-                if (reduceMotion || event.pointerType !== 'mouse') return;
-                const bounds = panel.getBoundingClientRect();
-                const position = (event.clientX - bounds.left) / bounds.width;
-                panel.style.setProperty('--media-shift', `${(0.5 - position) * 12}px`);
-            });
-            panel.addEventListener('pointerleave', () => {
-                panel.style.removeProperty('--media-shift');
-            });
-        });
-        const stack = document.querySelector('.photo-stack');
-        stack?.addEventListener('click', () => {
-            const photos = stack.querySelectorAll('img');
-            if (photos.length) stack.insertBefore(photos[photos.length - 1], photos[0]);
+        const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+        btn?.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(btn.dataset.copyEmail || ''); } catch { return; }
+            const paint = (copied: boolean) => {
+                btn.querySelector('.copy-icon')?.toggleAttribute('hidden', copied);
+                btn.querySelector('.check-icon')?.toggleAttribute('hidden', !copied);
+                const label = copied ? btn.dataset.copiedLabel || '' : btn.dataset.copyLabel || '';
+                btn.querySelector('[data-copy-text]')!.textContent = label;
+                document.querySelector('[data-copy-status]')!.textContent = copied ? label : '';
+            };
+            paint(true); setTimeout(() => paint(false), 2000);
         });
     </script>
 </Layout>

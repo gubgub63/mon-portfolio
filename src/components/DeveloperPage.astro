@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from './Icon.astro';
 import PixelPortrait from './PixelPortrait.astro';
-import { profile, experience, stackGroups, projects } from '../data/profile';
+import { profile, experience, education, stack, projects } from '../data/profile';
 import { sitePath } from '../lib/paths';
 
 interface Props {
@@ -12,10 +12,9 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const email = profile.email;
-const featured = ['nourino']
-    .map((slug) => projects.find((project) => project.slug === slug))
-    .filter((project) => project !== undefined);
-const projectCards = projects.filter((project) => !featured.includes(project));
+const featured = projects.filter((project) => project.featured);
+const projectCards = projects.filter((project) => !project.featured);
+const stackGroups = [...stack.core, { label: stack.exploring.label, items: stack.exploring.items }];
 const techColor: Record<string, string> = {
     React: '#149eca',
     Angular: '#d32f49',
@@ -41,8 +40,6 @@ const copy = {
         viewExperience: 'View my experience',
         experience: 'Experience',
         viewDetails: 'View details',
-        permanent: 'Permanent contract · France',
-        previous: 'WordPress & WooCommerce',
         featured: 'Featured Work',
         personal: 'Personal project',
         exploreProject: 'Explore project',
@@ -60,10 +57,6 @@ const copy = {
         backend: 'Backend technologies',
         tools: 'Tools and e-commerce',
         education: 'Education',
-        graduated: 'Graduated',
-        degree: 'BUT in Computer Science',
-        degreeSubtitle: 'Bachelor Universitaire de Technologie · Informatique',
-        degreeDetail: 'Software development & hands-on projects',
         outside: 'Outside the IDE',
         outsideCopy:
             "Away from the keyboard, you'll find me on the trails. The climbs, the quiet, and the long runs give me a fresh perspective — and inspire the tools I build when I'm back.",
@@ -75,13 +68,11 @@ const copy = {
         photoHint: 'A little perspective',
         contactTitle: "Let's work together.",
         contactCopy:
-            "Have a web project in mind, a technical challenge, or a trail recommendation? I'd love to hear about it. Let's start a conversation.",
+            "Have a web project in mind or a technical challenge? I'd love to hear about it. Let's start a conversation.",
         findGithub: 'Find me on GitHub',
-        findTiktok: 'Follow me on TikTok',
-        findUtmb: 'My UTMB runner profile',
         findLinkedin: 'Connect on LinkedIn',
-        findStrava: 'Follow me on Strava',
         since: 'Since',
+        portraitToggle: 'Toggle portrait color',
     },
     fr: {
         role: 'Développeur full-stack',
@@ -92,8 +83,6 @@ const copy = {
         viewExperience: 'Voir mon parcours',
         experience: 'Parcours',
         viewDetails: 'Voir le détail',
-        permanent: 'CDI · France',
-        previous: 'WordPress & WooCommerce',
         featured: 'Projets sélectionnés',
         personal: 'Projet personnel',
         exploreProject: 'Découvrir le projet',
@@ -111,10 +100,6 @@ const copy = {
         backend: 'Développement backend',
         tools: 'Outils et e-commerce',
         education: 'Formation',
-        graduated: 'Diplômé',
-        degree: 'BUT informatique',
-        degreeSubtitle: 'Bachelor universitaire de technologie, spécialité informatique',
-        degreeDetail: 'Programmation et projets concrets',
         outside: 'En dehors du code',
         outsideCopy:
             'Quand je quitte le clavier, je chausse les baskets et je pars sur les sentiers. Les montées, le calme et les longues sorties me changent les idées et nourrissent aussi les projets que je développe.',
@@ -126,50 +111,17 @@ const copy = {
         photoHint: 'Une bouffée de grand air',
         contactTitle: 'Un projet en tête ?',
         contactCopy:
-            "Vous avez un projet web, un défi technique ou un parcours de trail à me conseiller ? Écrivez-moi, je serai ravi d'en parler.",
+            "Vous avez un projet web ou un défi technique ? Écrivez-moi, je serai ravi d'en parler.",
         findGithub: 'Retrouvez-moi sur GitHub',
-        findTiktok: 'Suivez-moi sur TikTok',
-        findUtmb: 'Mon profil de coureur UTMB',
         findLinkedin: 'Échangeons sur LinkedIn',
-        findStrava: 'Suivez-moi sur Strava',
         since: 'Depuis',
+        portraitToggle: 'Basculer la couleur du portrait',
     },
 }[lang];
-const frenchProjects: Record<string, { summary: string; description: string }> = {
-    nourino: {
-        summary: 'Suivre ses repas et leurs apports en toute simplicité.',
-        description:
-            'Un journal alimentaire qui estime les calories et les nutriments à partir d’une description, d’une photo ou d’un code-barres. Des applications iOS et Android sont également prévues.',
-    },
-    portfolio: {
-        summary: 'Mon parcours, mes projets et ma passion pour le trail.',
-        description:
-            'Un site créé avec Astro et TypeScript pour présenter mon parcours, mes projets et mon univers trail, en français et en anglais.',
-    },
-    dansenity: {
-        summary: 'Cours de danse, professeurs et élèves réunis au même endroit.',
-        description:
-            'Une plateforme qui permet de découvrir des cours de danse, de réserver et de payer en ligne. Elle propose aussi des outils pour les professeurs et les administrateurs.',
-    },
-};
-const projectSummary = (project: (typeof projects)[number]) =>
-    fr ? frenchProjects[project.slug]?.summary || project.summary : project.summary;
-const projectDescription = (project: (typeof projects)[number]) =>
-    fr ? frenchProjects[project.slug]?.description || project.description : project.description;
-const projectTitle = (project: (typeof projects)[number]) =>
-    fr && project.slug === 'portfolio' ? 'Portfolio personnel' : project.title;
-const experienceCopy: Record<string, { role: string; period?: string; description: string }> = {
-    Accenture: {
-        role: 'Développeur full-stack',
-        description: 'Développement frontend et backend d’applications web dans le cadre d’un CDI.',
-    },
-    'De Bussac Multimedia': {
-        role: 'Développeur full-stack · Alternance',
-        period: 'Auparavant',
-        description:
-            'Création de sites e-commerce avec WordPress et WooCommerce, ACF, Gutenberg et Timber.',
-    },
-};
+const projectSummary = (project: (typeof projects)[number]) => project.summary[lang];
+const projectDescription = (project: (typeof projects)[number]) => project.description[lang];
+const projectTitle = (project: (typeof projects)[number]) => project.title[lang];
+const projectHref = (project: (typeof projects)[number]) => project.website || project.repo || '';
 /** "September 2026" / "septembre 2026": month and year in full words. */
 const formatStart = ({ month, year }: { month: number; year: number }) =>
     new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
@@ -178,15 +130,9 @@ const formatStart = ({ month, year }: { month: number; year: number }) =>
         timeZone: 'UTC',
     }).format(new Date(Date.UTC(year, month - 1, 1)));
 const periodLabel = (item: (typeof experience)[number]) =>
-    item.start
-        ? `${copy.since} ${formatStart(item.start)}`
-        : (fr && experienceCopy[item.company]?.period) || item.period;
+    item.start ? `${copy.since} ${formatStart(item.start)}` : item.period?.[lang] || '';
 const contactLinks = [
-    { href: profile.tiktok, icon: 'tiktok', label: copy.findTiktok, value: profile.tiktokHandle },
-    { href: profile.utmb, icon: 'mountain', label: copy.findUtmb, value: 'UTMB World' },
     { href: profile.linkedin, icon: 'linkedin', label: copy.findLinkedin, value: 'LinkedIn' },
-    // TODO(enzo): Strava has no dedicated icon yet; replace `arrow` if you add one to Icon.astro.
-    { href: profile.strava, icon: 'arrow', label: copy.findStrava, value: 'Strava' },
 ].filter((link) => link.href);
 ---
 
@@ -195,13 +141,16 @@ const contactLinks = [
     title={fr ? 'Enzo Gubbiotti — Développeur full-stack' : 'Enzo Gubbiotti — Full-Stack Developer'}
     description={
         fr
-            ? 'Développeur full-stack chez Accenture, je conçois des applications web et des sites e-commerce. Je m’intéresse aussi au Data engineering et je pratique le trail.'
+            ? 'Développeur full-stack chez Accenture, je conçois des applications web et des sites e-commerce. Je m’intéresse aussi au Data engineering.'
             : undefined
     }
 >
     <section class="hero">
         <div class="identity">
-            <PixelPortrait alt={fr ? 'Portrait GitHub d’Enzo' : "Enzo's GitHub avatar"} />
+            <PixelPortrait
+                alt={fr ? 'Portrait GitHub d’Enzo' : "Enzo's GitHub avatar"}
+                toggleLabel={copy.portraitToggle}
+            />
             <div>
                 <h1>{profile.name}</h1>
                 <div class="socials">
@@ -257,25 +206,22 @@ const contactLinks = [
             </button>
         </div>
         <div class="timeline" id="experience-list">
-            {experience
-                .filter((e) => e.company !== 'Education')
-                .map((item) => (
-                    <article class="timeline-row">
-                        <p class="period">{periodLabel(item)}</p>
-                        <div>
-                            <h3>
-                                {fr ? experienceCopy[item.company]?.role || item.role : item.role}
-                            </h3>
-                            <p class="company">{item.company}</p>
-                            <p class="subtle">{item.current ? copy.permanent : copy.previous}</p>
-                            <p class="experience-detail" hidden>
-                                {fr
-                                    ? experienceCopy[item.company]?.description || item.description
-                                    : item.description}
-                            </p>
-                        </div>
-                    </article>
-                ))}
+            {experience.map((item) => (
+                <article class="timeline-row">
+                    <p class="period">{periodLabel(item)}</p>
+                    <div>
+                        <h3>{item.role[lang]}</h3>
+                        <p class="company">{item.company}</p>
+                        <p class="subtle">
+                            {item.contract[lang]}
+                            {item.location ? ` · ${item.location}` : ''}
+                        </p>
+                        <p class="experience-detail" hidden>
+                            {item.summary[lang]}
+                        </p>
+                    </div>
+                </article>
+            ))}
         </div>
     </section>
     <section id="highlights" data-reveal>
@@ -289,7 +235,7 @@ const contactLinks = [
                     data-featured-panel={project.slug}
                 >
                     <div class="featured-media">
-                        {project.slug === 'nourino' && 'featureImages' in project ? (
+                        {project.featureImages ? (
                             <div class="nourino-screens">
                                 {project.featureImages.map((image, imageIndex) => (
                                     <img
@@ -318,7 +264,7 @@ const contactLinks = [
                                 src={sitePath(
                                     project.featureImage || '/images/trail-mountains.jpg',
                                 )}
-                                alt={project.title}
+                                alt={projectTitle(project)}
                                 width="1440"
                                 height="1000"
                                 loading="lazy"
@@ -346,14 +292,16 @@ const contactLinks = [
                         <span class="feature-type">{copy.personal}</span>
                         <h3>{projectTitle(project)}</h3>
                         <p>{projectSummary(project)}</p>
-                        <a
-                            class="feature-link"
-                            href={project.website || project.repo}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            {copy.exploreProject} <Icon name="arrow" size={14} />
-                        </a>
+                        {projectHref(project) && (
+                            <a
+                                class="feature-link"
+                                href={projectHref(project)}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {copy.exploreProject} <Icon name="arrow" size={14} />
+                            </a>
+                        )}
                     </div>
                 </article>
             ))}
@@ -366,25 +314,36 @@ const contactLinks = [
         <div class="project-grid">
             {projectCards.map((project) => (
                 <article class="project-card">
-                    <a
-                        href={project.repo}
-                        class:list={['project-visual', `project-visual-${project.slug}`]}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={
-                            fr
-                                ? `Voir ${projectTitle(project)} sur GitHub`
-                                : `Explore ${project.title} on GitHub`
-                        }
-                    >
-                        <Icon name="code" size={34} />
-                        <span>{projectTitle(project)}</span>
-                    </a>
+                    {projectHref(project) ? (
+                        <a
+                            href={projectHref(project)}
+                            class:list={['project-visual', `project-visual-${project.slug}`]}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={
+                                fr
+                                    ? `Voir ${projectTitle(project)}`
+                                    : `Explore ${projectTitle(project)}`
+                            }
+                        >
+                            <Icon name="code" size={34} />
+                            <span>{projectTitle(project)}</span>
+                        </a>
+                    ) : (
+                        <div class:list={['project-visual', `project-visual-${project.slug}`]}>
+                            <Icon name="code" size={34} />
+                            <span>{projectTitle(project)}</span>
+                        </div>
+                    )}
                     <div class="project-copy">
                         <h3>
-                            <a href={project.repo} target="_blank" rel="noreferrer">
-                                {projectTitle(project)}
-                            </a>
+                            {projectHref(project) ? (
+                                <a href={projectHref(project)} target="_blank" rel="noreferrer">
+                                    {projectTitle(project)}
+                                </a>
+                            ) : (
+                                projectTitle(project)
+                            )}
                         </h3>
                         <p class="project-role">
                             {project.slug === 'dansenity' ? copy.platform : copy.personal}
@@ -395,14 +354,16 @@ const contactLinks = [
                                 <span>{t}</span>
                             ))}
                         </div>
-                        <a
-                            class="project-link"
-                            href={project.repo}
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            {copy.viewRepository} <Icon name="arrow" size={13} />
-                        </a>
+                        {project.repo && (
+                            <a
+                                class="project-link"
+                                href={project.repo}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {copy.viewRepository} <Icon name="arrow" size={13} />
+                            </a>
+                        )}
                     </div>
                 </article>
             ))}
@@ -433,16 +394,16 @@ const contactLinks = [
         </button>
         <div class="tech-marquees">
             {[
-                stackGroups[0].items,
-                [...stackGroups[1].items, 'Python', 'SQL'],
-                ['Git', 'Docker', ...stackGroups[2].items],
+                stack.core[0].items,
+                [...stack.core[1].items, 'Python', 'SQL'],
+                ['Git', 'Docker', ...stack.core[2].items],
             ].map((items, row) => (
                 <div class="marquee" aria-label={[copy.frontend, copy.backend, copy.tools][row]}>
                     <div class:list={['marquee-track', { reverse: row === 1 }]}>
-                        {[0, 1].map((copy) => (
+                        {[0, 1].map((copyIndex) => (
                             <div
                                 class="marquee-group"
-                                aria-hidden={copy === 1 ? 'true' : undefined}
+                                aria-hidden={copyIndex === 1 ? 'true' : undefined}
                             >
                                 {items.map((t) => (
                                     <span class="tech-chip">
@@ -461,13 +422,7 @@ const contactLinks = [
         <div id="all-technologies" class="all-technologies" hidden>
             {stackGroups.map((group) => (
                 <div>
-                    <h3>
-                        {fr && group.label === 'Currently exploring'
-                            ? "En cours d'exploration"
-                            : fr && group.label === 'Data & tools'
-                              ? 'Données et outils'
-                              : group.label}
-                    </h3>
+                    <h3>{group.label[lang]}</h3>
                     <p>{group.items.join(' · ')}</p>
                 </div>
             ))}
@@ -477,14 +432,17 @@ const contactLinks = [
         <div class="section-heading">
             <h2>{copy.education}</h2>
         </div>
-        <div class="timeline-row">
-            <p class="period">{copy.graduated}</p>
-            <div>
-                <h3>{fr ? 'BUT' : copy.degree}</h3>
-                <p class="subtle">{copy.degreeSubtitle}</p>
-                <p class="subtle">{copy.degreeDetail}</p>
+        {education.map((item) => (
+            <div class="timeline-row">
+                <p class="period">{item.year ? String(item.year) : item.period[lang]}</p>
+                <div>
+                    <h3>{item.degree[lang]}</h3>
+                    <p class="subtle">{item.subtitle[lang]}</p>
+                    {item.institution && <p class="subtle">{item.institution[lang]}</p>}
+                    <p class="subtle">{item.detail[lang]}</p>
+                </div>
             </div>
-        </div>
+        ))}
     </section>
     <section id="outside" data-reveal>
         <div class="section-heading">

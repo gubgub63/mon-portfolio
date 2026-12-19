@@ -4,16 +4,21 @@ import { sitePath } from '../lib/paths';
 interface Props {
     src?: string;
     alt?: string;
+    toggleLabel?: string;
 }
 
-const { src = '/images/profile.png', alt = 'Profile portrait' } = Astro.props;
+const {
+    src = '/images/profile.png',
+    alt = 'Profile portrait',
+    toggleLabel = 'Toggle portrait color',
+} = Astro.props;
 ---
 
 <pixel-portrait>
     <button
         class="portrait"
         type="button"
-        aria-label="Toggle portrait color"
+        aria-label={toggleLabel}
         aria-pressed="false"
         data-active="false"
     >

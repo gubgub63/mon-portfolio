@@ -19,6 +19,8 @@ interface Props {
     image: { path: string; alt: string; width: number; height: number };
     /** `summary_large_image` for landscape images, `summary` for square ones. */
     twitterCard?: 'summary' | 'summary_large_image';
+    /** Optional JSON-LD Person.sameAs list. Falls back to the shared profile links. */
+    sameAs?: string[];
 }
 
 const {
@@ -30,18 +32,15 @@ const {
     defaultLang,
     image,
     twitterCard = 'summary_large_image',
+    sameAs: sameAsProp,
 } = Astro.props;
 const fr = lang === 'fr';
 const absoluteUrl = (path: string) => new URL(sitePath(path), Astro.site || Astro.url).href;
 const canonical = absoluteUrl(fr ? frPath : enPath);
 const imageUrl = absoluteUrl(image.path);
-const sameAs = [
-    profile.github,
-    profile.tiktok,
-    profile.utmb,
-    profile.linkedin,
-    profile.strava,
-].filter(Boolean);
+const sameAs = (
+    sameAsProp ?? [profile.github, profile.tiktok, profile.utmb, profile.linkedin, profile.strava]
+).filter(Boolean);
 const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',

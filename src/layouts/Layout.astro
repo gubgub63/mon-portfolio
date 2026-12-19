@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import SeoHead from '../components/SeoHead.astro';
+import { profile } from '../data/profile';
 import { sitePath } from '../lib/paths';
 
 interface Props {
@@ -15,7 +16,7 @@ const {
     mode = 'developer',
     lang = 'en',
     title = 'Enzo — Full-Stack Developer',
-    description = 'Full-stack developer at Accenture. Web applications, e-commerce, data engineering and a love for the trails.',
+    description = 'Full-stack developer at Accenture. Web applications, e-commerce and data engineering.',
 } = Astro.props;
 const isTrail = mode === 'trail';
 const isFrench = lang === 'fr';
@@ -59,6 +60,7 @@ const contactHref = `${pagePath}#contact`;
                 height: 460,
             }}
             twitterCard="summary"
+            sameAs={isTrail ? undefined : [profile.github, profile.linkedin].filter(Boolean)}
         />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <title>{title}</title>

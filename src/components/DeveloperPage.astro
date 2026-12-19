@@ -19,9 +19,9 @@ const showOpenSource = openSource.maintained.length > 0 || openSource.mergedPrs.
 const cvUrl = profile.cv[lang] || profile.cv.en || profile.cv.fr;
 const copy = {
     en: {
-        role: 'Full-Stack Developer',
-        roleFocus: 'Web & e-commerce',
-        intro: 'Full-stack developer at Accenture. I build web applications and e-commerce experiences, and I am exploring data engineering.',
+        role: 'Software Engineer',
+        roleFocus: 'Accenture',
+        intro: 'Software Engineer at Accenture in Clermont-Ferrand. I build web applications and e-commerce experiences, and I am exploring data engineering.',
         status: 'Current',
         contactCta: 'Contact me',
         githubCta: 'GitHub',
@@ -56,11 +56,25 @@ const copy = {
         osMergedPrs: 'Merged pull requests',
         portraitToggle: 'Toggle portrait color',
         present: 'Present',
+        months: [
+            'Jan',
+            'Feb',
+            'Mar',
+            'Apr',
+            'May',
+            'Jun',
+            'Jul',
+            'Aug',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dec',
+        ],
     },
     fr: {
-        role: 'Développeur full-stack',
-        roleFocus: 'Web et e-commerce',
-        intro: 'Développeur full-stack chez Accenture. Je conçois des applications web et des sites e-commerce, et j’explore le data engineering.',
+        role: 'Ingénieur logiciel',
+        roleFocus: 'Accenture',
+        intro: 'Ingénieur logiciel chez Accenture à Clermont-Ferrand. Je conçois des applications web et des sites e-commerce, et j’explore le data engineering.',
         status: 'En poste',
         contactCta: 'Me contacter',
         githubCta: 'GitHub',
@@ -94,20 +108,35 @@ const copy = {
         osMaintained: 'Dépôts maintenus',
         osMergedPrs: 'Pull requests mergées',
         portraitToggle: 'Basculer la couleur du portrait',
-        present: 'Présent',
+        present: 'présent',
+        months: [
+            'janv.',
+            'févr.',
+            'mars',
+            'avr.',
+            'mai',
+            'juin',
+            'juil.',
+            'août',
+            'sept.',
+            'oct.',
+            'nov.',
+            'déc.',
+        ],
     },
 }[lang];
 
 const formatMonth = ({ month, year }: { month: number; year: number }) =>
-    new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', {
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-    }).format(new Date(Date.UTC(year, month - 1, 1)));
+    `${copy.months[month - 1]} ${year}`;
 
-const periodLabel = (item: (typeof experience)[number]) => {
-    if (item.start && item.current) return `${formatMonth(item.start)} — ${copy.present}`;
-    if (item.start && item.end) return `${formatMonth(item.start)} — ${formatMonth(item.end)}`;
+const periodLabel = (item: {
+    start?: { month: number; year: number };
+    end?: { month: number; year: number };
+    current?: boolean;
+    period?: { en: string; fr: string };
+}) => {
+    if (item.start && item.current) return `${formatMonth(item.start)} – ${copy.present}`;
+    if (item.start && item.end) return `${formatMonth(item.start)} – ${formatMonth(item.end)}`;
     if (item.start) return formatMonth(item.start);
     return item.period?.[lang] || '';
 };
@@ -122,10 +151,10 @@ const nextIndex = () => String(++sectionNumber).padStart(2, '0');
 
 <Layout
     lang={lang}
-    title={fr ? 'Enzo Gubbiotti — Développeur full-stack' : 'Enzo Gubbiotti — Full-Stack Developer'}
+    title={fr ? 'Enzo Gubbiotti — Ingénieur logiciel' : 'Enzo Gubbiotti — Software Engineer'}
     description={
         fr
-            ? 'Développeur full-stack chez Accenture, je conçois des applications web et des sites e-commerce. Je m’intéresse aussi au Data engineering.'
+            ? 'Ingénieur logiciel chez Accenture, je conçois des applications web et des sites e-commerce. Je m’intéresse aussi au Data engineering.'
             : undefined
     }
 >
@@ -239,15 +268,15 @@ const nextIndex = () => String(++sectionNumber).padStart(2, '0');
             <div class="timeline">
                 {education.map((item) => (
                     <article class="timeline-row">
-                        <p class="period">{item.year ? String(item.year) : item.period[lang]}</p>
+                        <p class="period">{periodLabel(item)}</p>
                         <div class="timeline-body">
                             <div class="timeline-header">
                                 <h3>{item.degree[lang]}</h3>
+                                {item.institution && (
+                                    <span class="timeline-org">{item.institution[lang]}</span>
+                                )}
                             </div>
                             <p class="timeline-meta">{item.subtitle[lang]}</p>
-                            {item.institution && (
-                                <p class="timeline-meta">{item.institution[lang]}</p>
-                            )}
                             <p class="timeline-summary">{item.detail[lang]}</p>
                         </div>
                     </article>

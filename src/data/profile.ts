@@ -8,12 +8,12 @@ export const profile = {
     firstName: 'Enzo',
     email: 'enzogubbiotti63@gmail.com',
     handle: 'gubgub63',
-    role: 'Full-Stack Developer',
-    roleFr: 'Développeur full-stack',
-    location: 'France',
-    bio: 'Building thoughtful web experiences, from e-commerce to the trails.',
+    role: 'Software Engineer',
+    roleFr: 'Ingénieur logiciel',
+    location: 'Clermont-Ferrand, France',
+    bio: 'Software Engineer at Accenture, building web applications and e-commerce experiences.',
     about: [
-        "I'm Enzo, a full-stack developer based in France, currently working at Accenture. I graduated with a BUT in Computer Science and started out building e-commerce experiences at De Bussac Multimedia.",
+        "I'm Enzo, a software engineer based in Clermont-Ferrand, currently working at Accenture. I graduated with a BUT Informatique from Université Clermont Auvergne and started out as a full-stack apprentice at De Bussac Multimédia.",
         "I work across frontend and backend, with a particular fondness for clear interfaces, reliable services, and things that make everyday life a little easier. These days, I'm also exploring data engineering, Python, and modern data workflows.",
         "Away from the keyboard, you'll find me on the trails. Running and ultra-trail inspire some of my favourite side projects — bringing the things I love to build closer to the things I love to do.",
     ],
@@ -21,9 +21,7 @@ export const profile = {
     tiktok: 'https://www.tiktok.com/@enzo_gubbiotti',
     tiktokHandle: '@enzo_gubbiotti',
     utmb: 'https://utmb.world/fr/runner/7379898.enzo.gubbiotti',
-    // TODO(enzo): add your LinkedIn profile URL (e.g. https://www.linkedin.com/in/…).
-    // The contact card appears automatically once this is filled in.
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/enzo-gubbiotti-48567632a/',
     // TODO(enzo): add your Strava athlete URL (e.g. https://www.strava.com/athletes/…).
     strava: '',
     // TODO(enzo): add the public path of each CV PDF once the files are in public/cv/.
@@ -40,7 +38,6 @@ export interface ExperienceItem {
     contract: Localized;
     location?: string;
     start?: { month: number; year: number };
-    // TODO(enzo): add De Bussac Multimedia start/end dates once confirmed.
     end?: { month: number; year: number };
     period?: Localized;
     current: boolean;
@@ -54,42 +51,43 @@ export interface EducationItem {
     subtitle: Localized;
     period: Localized;
     detail: Localized;
-    // TODO(enzo): add the graduation year once confirmed.
+    start?: { month: number; year: number };
+    end?: { month: number; year: number };
     year?: number;
-    // TODO(enzo): add the institution name once confirmed.
     institution?: Localized;
 }
 
 export const experience: ExperienceItem[] = [
     {
         id: 'accenture',
-        role: { en: 'Full-Stack Developer', fr: 'Développeur full-stack' },
+        role: { en: 'Software Engineer', fr: 'Ingénieur logiciel' },
         company: 'Accenture',
-        contract: { en: 'Permanent contract', fr: 'CDI' },
-        location: 'France',
-        /** Start month (1–12) and year, displayed in full words in EN and FR. */
+        contract: { en: 'Full-time', fr: 'CDI' },
+        location: 'Clermont-Ferrand, France',
         start: { month: 9, year: 2026 },
         current: true,
         summary: {
-            en: 'Working across frontend and backend to build web applications, on a permanent contract.',
-            fr: 'Développement frontend et backend d’applications web dans le cadre d’un CDI.',
+            en: 'Software engineer on a full-time contract, building web applications.',
+            fr: 'Ingénieur logiciel en CDI, conception d’applications web.',
         },
         highlights: { en: [], fr: [] },
         technologies: [],
     },
     {
         id: 'debussac',
-        role: { en: 'Full-Stack Developer', fr: 'Développeur full-stack' },
-        company: 'De Bussac Multimedia',
+        role: { en: 'Full-Stack Developer', fr: 'Développeur full stack' },
+        company: 'DBM – De Bussac Multimédia',
         contract: { en: 'Apprenticeship', fr: 'Alternance' },
-        period: { en: 'Previously', fr: 'Auparavant' },
+        location: 'Auvergne-Rhône-Alpes, France',
+        start: { month: 9, year: 2024 },
+        end: { month: 9, year: 2026 },
         current: false,
         summary: {
-            en: 'Built e-commerce experiences with WordPress and WooCommerce, working with ACF, Gutenberg, and Timber.',
-            fr: 'Création de sites e-commerce avec WordPress et WooCommerce, ACF, Gutenberg et Timber.',
+            en: 'Maintained production websites and deployed WordPress projects, working with PHP and WordPress.',
+            fr: 'Maintenance de sites en production et déploiement de projets WordPress, en PHP/WordPress.',
         },
         highlights: { en: [], fr: [] },
-        technologies: ['WordPress', 'WooCommerce', 'ACF', 'Gutenberg', 'Timber'],
+        technologies: ['PHP', 'WordPress'],
     },
 ];
 
@@ -100,7 +98,13 @@ export const education: EducationItem[] = [
             en: 'Bachelor Universitaire de Technologie',
             fr: 'Bachelor Universitaire de Technologie',
         },
-        period: { en: 'Graduated', fr: 'Diplômé' },
+        period: { en: 'Sep 2023 – Jul 2026', fr: 'sept. 2023 – juil. 2026' },
+        start: { month: 9, year: 2023 },
+        end: { month: 7, year: 2026 },
+        institution: {
+            en: 'Université Clermont Auvergne',
+            fr: 'Université Clermont Auvergne',
+        },
         detail: {
             en: 'Software development and hands-on project work.',
             fr: 'Développement logiciel et projets concrets.',

@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import { sitePath } from '../lib/paths';
+import { previewCopy, previewPath, type PreviewLang, type PreviewTrack } from '../lib/preview';
+
+interface Props {
+    lang: PreviewLang;
+    track: PreviewTrack;
+    title: string;
+    description: string;
+}
+
+const { lang, track, title, description } = Astro.props;
+const fr = lang === 'fr';
+const copy = previewCopy[lang];
+const enPath = previewPath(track, 'en');
+const frPath = previewPath(track, 'fr');
+const canonical = new URL(sitePath(fr ? frPath : enPath), Astro.site || Astro.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link
+            rel="alternate"
+            hreflang="en"
+            href={new URL(sitePath(enPath), Astro.site || Astro.url).href}
+        />
+        <link
+            rel="alternate"
+            hreflang="fr"
+            href={new URL(sitePath(frPath), Astro.site || Astro.url).href}
+        />
+        <link rel="icon" href={sitePath('/favicon.svg')} />
+        <title>{title}</title>
+        <script is:inline>
+            try {
+                if (localStorage.getItem('theme') === 'dark')
+                    document.documentElement.dataset.theme = 'dark';
+            } catch {}
+        </script>
+    </head>
+    <body class:list={['preview-body', `preview-body-${track}`]}>
+        <a class="skip-link" href="#main">
+            {copy.skip}
+        </a>
+        <slot />
+        <script>
+            const isFrench = document.documentElement.lang === 'fr';
+            const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+            function syncTheme() {
+                const dark = document.documentElement.dataset.theme === 'dark';
+                buttons.forEach((button) => {
+                    button.setAttribute('aria-pressed', String(dark));
+                    button.setAttribute(
+                        'aria-label',
+                        isFrench
+                            ? dark
+                                ? 'Activer le thème clair'
+                                : 'Activer le thème sombre'
+                            : dark
+                              ? 'Switch to light theme'
+                              : 'Switch to dark theme',
+                    );
+                });
+                document
+                    .querySelector('meta[name="theme-color"]')
+                    ?.setAttribute('content', dark ? '#0e1013' : '#ffffff');
+            }
+            syncTheme();
+            buttons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const theme =
+                        document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.dataset.theme = theme;
+                    try {
+                        localStorage.setItem('theme', theme);
+                    } catch {}
+                    syncTheme();
+                });
+            });
+
+            document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(btn.dataset.copyEmail || '');
+                    } catch {
+                        return;
+                    }
+                    const live =
+                        btn.closest('[data-copy-root]')?.querySelector('[data-copy-status]') ||
+                        document.querySelector('[data-copy-status]');
+                    const paint = (copied: boolean) => {
+                        btn.querySelector('.copy-icon')?.toggleAttribute('hidden', copied);
+                        btn.querySelector('.check-icon')?.toggleAttribute('hidden', !copied);
+                        const label = copied
+                            ? btn.dataset.copiedLabel || ''
+                            : btn.dataset.copyLabel || '';
+                        const text = btn.querySelector('[data-copy-text]');
+                        if (text) text.textContent = label;
+                        if (live) live.textContent = copied ? label : '';
+                    };
+                    paint(true);
+                    setTimeout(() => paint(false), 2000);
+                });
+            });
+        </script>
+    </body>
+</html>

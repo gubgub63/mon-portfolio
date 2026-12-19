@@ -1,0 +1,366 @@
+---
+import '../styles/preview-b.css';
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import Icon from './Icon.astro';
+import PixelPortrait from './PixelPortrait.astro';
+import { education, experience, profile, projects, stack } from '../data/profile';
+import { sitePath } from '../lib/paths';
+import {
+    formatCareerPeriod,
+    nourinoAlts,
+    previewCopy,
+    previewPath,
+    trailPath,
+    type PreviewLang,
+} from '../lib/preview';
+
+interface Props {
+    lang: PreviewLang;
+}
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const copy = previewCopy[lang];
+const email = profile.email;
+const featuredProjects = projects.filter((project) => project.featured);
+const secondaryProjects = projects.filter((project) => !project.featured);
+const imageAlts = nourinoAlts(lang);
+const title = fr
+    ? 'Piste B — Enzo Gubbiotti — Ingénieur logiciel'
+    : 'Track B — Enzo Gubbiotti — Software Engineer';
+---
+
+<PreviewLayout lang={lang} track="b" title={title} description={copy.intro}>
+    <div class="preview-b">
+        <header class="preview-b-bar">
+            <a class="preview-b-name" href="#main">
+                {profile.name}
+            </a>
+            <div class="preview-b-toggles">
+                <nav class="preview-lang" aria-label={copy.language}>
+                    <a
+                        href={sitePath(previewPath('b', 'en'))}
+                        lang="en"
+                        hreflang="en"
+                        aria-current={!fr ? 'true' : undefined}
+                    >
+                        EN
+                    </a>
+                    <span aria-hidden="true">/</span>
+                    <a
+                        href={sitePath(previewPath('b', 'fr'))}
+                        lang="fr"
+                        hreflang="fr"
+                        aria-current={fr ? 'true' : undefined}
+                    >
+                        FR
+                    </a>
+                </nav>
+                <button
+                    type="button"
+                    class="preview-theme"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label={copy.themeToDark}
+                >
+                    <span class="preview-theme-day">{copy.day}</span>
+                    <span class="preview-theme-night">{copy.night}</span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main" class="preview-b-shell">
+            <p class="preview-kicker">{copy.trackB}</p>
+            <section class="preview-b-hero">
+                <div class="preview-b-hero-copy">
+                    <h1>
+                        {copy.role}
+                        <span>{fr ? 'chez Accenture' : 'at Accenture'}</span>
+                    </h1>
+                    <p>{copy.intro}</p>
+                    <div class="preview-b-ctas">
+                        <a class="preview-button preview-button-primary" href="#contact">
+                            {copy.contactCta}
+                        </a>
+                        <a
+                            class="preview-button"
+                            href={profile.github}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            {copy.githubCta} <Icon name="arrow" size={13} />
+                        </a>
+                        <a
+                            class="preview-text-link"
+                            href={profile.linkedin}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            LinkedIn <Icon name="arrow" size={13} />
+                        </a>
+                    </div>
+                </div>
+                <aside class="preview-b-card">
+                    <p class="preview-kicker">{copy.identity}</p>
+                    <PixelPortrait
+                        alt={fr ? 'Portrait GitHub d’Enzo' : "Enzo's GitHub avatar"}
+                        toggleLabel={copy.portraitToggle}
+                    />
+                    <h2>{profile.name}</h2>
+                    <p class="preview-meta">{profile.location}</p>
+                    <ul class="preview-b-facts">
+                        <li>{copy.roleFact}</li>
+                        <li>{copy.educationFact}</li>
+                        <li>
+                            <a href={sitePath(trailPath(lang))}>{copy.outsideFact} ↗</a>
+                        </li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section id="experience" class="preview-b-chapter">
+                <div class="preview-b-rule" data-rule aria-hidden="true"></div>
+                <header class="preview-b-margin">
+                    <p class="preview-b-index">01</p>
+                    <h2>{copy.experience}</h2>
+                    <p>{copy.experienceContext}</p>
+                </header>
+                <div class="preview-b-body" data-reveal>
+                    <ol class="preview-b-timeline">
+                        {experience.map((item) => (
+                            <li>
+                                <p class="preview-b-period">
+                                    {item.current && (
+                                        <span class="preview-dot" aria-hidden="true" />
+                                    )}
+                                    {formatCareerPeriod(lang, item)}
+                                </p>
+                                <h3>
+                                    {item.role[lang]}
+                                    <span>{item.company}</span>
+                                </h3>
+                                <p class="preview-meta">
+                                    {[item.contract[lang], item.location]
+                                        .filter(Boolean)
+                                        .join(' · ')}
+                                </p>
+                                <p>{item.summary[lang]}</p>
+                                {item.technologies.length > 0 && (
+                                    <ul class="preview-tags">
+                                        {item.technologies.map((tech) => (
+                                            <li>{tech}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </li>
+                        ))}
+                        {education.map((item) => (
+                            <li>
+                                <p class="preview-b-period">{formatCareerPeriod(lang, item)}</p>
+                                <h3>
+                                    {item.degree[lang]}
+                                    {item.institution && <span>{item.institution[lang]}</span>}
+                                </h3>
+                                <p class="preview-meta">{item.subtitle[lang]}</p>
+                                <p>{item.detail[lang]}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            <section id="projects" class="preview-b-chapter">
+                <div class="preview-b-rule" data-rule aria-hidden="true"></div>
+                <header class="preview-b-margin">
+                    <p class="preview-b-index">02</p>
+                    <h2>{copy.projects}</h2>
+                    <p>{copy.projectsContext}</p>
+                </header>
+                <div class="preview-b-body" data-reveal>
+                    {featuredProjects.map((project) => (
+                        <article class="preview-b-featured">
+                            <div>
+                                <p class="preview-kicker">{copy.featuredLabel}</p>
+                                <h3>{project.title[lang]}</h3>
+                                <p class="preview-lead">{project.summary[lang]}</p>
+                                <p>{project.description[lang]}</p>
+                                <ul class="preview-tags">
+                                    {project.technologies.map((tech) => (
+                                        <li>{tech}</li>
+                                    ))}
+                                </ul>
+                                <details class="preview-notes">
+                                    <summary>{copy.technicalNotes}</summary>
+                                    <p>{project.description[lang]}</p>
+                                    <p class="preview-meta">{project.technologies.join(' · ')}</p>
+                                </details>
+                                {project.website && (
+                                    <a
+                                        class="preview-button"
+                                        href={project.website}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        {copy.visitSite} <Icon name="arrow" size={13} />
+                                    </a>
+                                )}
+                            </div>
+                            {project.featureImages && (
+                                <div class="preview-b-shots">
+                                    {project.featureImages.map((image, index) => (
+                                        <img
+                                            src={sitePath(image)}
+                                            alt={imageAlts[index]}
+                                            width="1206"
+                                            height="2622"
+                                            loading="lazy"
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </article>
+                    ))}
+                    <div class="preview-b-grid">
+                        {secondaryProjects.map((project) => (
+                            <article class="preview-b-card">
+                                <h3>{project.title[lang]}</h3>
+                                <p>{project.description[lang]}</p>
+                                <ul class="preview-tags">
+                                    {project.technologies.map((tech) => (
+                                        <li>{tech}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section id="stack" class="preview-b-chapter">
+                <div class="preview-b-rule" data-rule aria-hidden="true"></div>
+                <header class="preview-b-margin">
+                    <p class="preview-b-index">03</p>
+                    <h2>{copy.stack}</h2>
+                    <p>{copy.stackContext}</p>
+                </header>
+                <div class="preview-b-body preview-b-stack" data-reveal>
+                    <div class="preview-b-core">
+                        <p class="preview-kicker">{copy.stackCore}</p>
+                        {stack.core.map((group) => (
+                            <article>
+                                <h3>{group.label[lang]}</h3>
+                                <ul class="preview-tags">
+                                    {group.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+                    <aside class="preview-b-exploring">
+                        <p class="preview-kicker">{stack.exploring.label[lang]}</p>
+                        <p>{stack.exploring.note[lang]}</p>
+                        <ul class="preview-tags">
+                            {stack.exploring.items.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="contact" class="preview-b-chapter">
+                <div class="preview-b-rule" data-rule aria-hidden="true"></div>
+                <header class="preview-b-margin">
+                    <p class="preview-b-index">04</p>
+                    <h2>
+                        {copy.outside} & {copy.contactTitle}
+                    </h2>
+                    <p>{copy.outsideContext}</p>
+                </header>
+                <div class="preview-b-body preview-b-duo" data-reveal>
+                    <article>
+                        <h3>{copy.outside}</h3>
+                        <p>{copy.outsideCopy}</p>
+                        <ul class="preview-tags">
+                            <li>{copy.trailRunning}</li>
+                            <li>{copy.ultraTrail}</li>
+                        </ul>
+                        <a class="preview-text-link" href={sitePath(trailPath(lang))}>
+                            {copy.exploreTrail} <Icon name="arrow" size={14} />
+                        </a>
+                    </article>
+                    <article>
+                        <h3>{copy.contactTitle}</h3>
+                        <p>{copy.contactCopy}</p>
+                        <div class="preview-copy" data-copy-root>
+                            <a href={`mailto:${email}`}>{email}</a>
+                            <button
+                                type="button"
+                                class="preview-copy-btn"
+                                data-copy-email={email}
+                                data-copy-label={copy.copy}
+                                data-copied-label={copy.copied}
+                                aria-label={copy.copyEmail}
+                            >
+                                <span class="copy-icon">
+                                    <Icon name="copy" size={13} />
+                                </span>
+                                <span class="check-icon" hidden>
+                                    <Icon name="check" size={13} />
+                                </span>
+                                <span data-copy-text>{copy.copy}</span>
+                            </button>
+                            <span class="sr-only" aria-live="polite" data-copy-status></span>
+                        </div>
+                        <p>
+                            <a href={profile.github} target="_blank" rel="noreferrer">
+                                GitHub @{profile.handle}
+                            </a>
+                        </p>
+                        <p>
+                            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                                LinkedIn
+                            </a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const rules = document.querySelectorAll<HTMLElement>('[data-rule]');
+        const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+        if (reduce.matches || !('IntersectionObserver' in window)) {
+            rules.forEach((rule) => rule.classList.add('is-drawn'));
+            reveals.forEach((block) => block.classList.add('is-in'));
+        } else {
+            document.documentElement.classList.add('preview-motion');
+            const draw = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-drawn');
+                        draw.unobserve(entry.target);
+                    });
+                },
+                { threshold: 0.4 },
+            );
+            rules.forEach((rule) => draw.observe(rule));
+
+            const appear = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-in');
+                        appear.unobserve(entry.target);
+                    });
+                },
+                { threshold: 0.12 },
+            );
+            reveals.forEach((block) => appear.observe(block));
+        }
+    </script>
+</PreviewLayout>

@@ -1,0 +1,475 @@
+---
+import '../styles/preview-a.css';
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import Icon from './Icon.astro';
+import PixelPortrait from './PixelPortrait.astro';
+import { education, experience, profile, projects, stack } from '../data/profile';
+import { sitePath } from '../lib/paths';
+import {
+    currentCompany,
+    formatCareerPeriod,
+    nourinoAlts,
+    previewCopy,
+    previewPath,
+    trailPath,
+    type PreviewLang,
+} from '../lib/preview';
+
+interface Props {
+    lang: PreviewLang;
+}
+
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const copy = previewCopy[lang];
+const email = profile.email;
+const featuredProjects = projects.filter((project) => project.featured);
+const secondaryProjects = projects.filter((project) => !project.featured);
+const imageAlts = nourinoAlts(lang);
+const sections = [
+    { id: 'experience', index: '01', label: copy.experience },
+    { id: 'projects', index: '02', label: copy.projects },
+    { id: 'stack', index: '03', label: copy.stack },
+    { id: 'outside', index: '04', label: copy.outside },
+    { id: 'contact', index: '05', label: copy.contactTitle },
+];
+const title = fr
+    ? 'Piste A — Enzo Gubbiotti — Ingénieur logiciel'
+    : 'Track A — Enzo Gubbiotti — Software Engineer';
+---
+
+<PreviewLayout lang={lang} track="a" title={title} description={copy.intro}>
+    <div class="preview-a">
+        <header class="preview-a-mobile">
+            <a class="preview-a-mobile-name" href="#experience">
+                {profile.firstName}
+            </a>
+            <div class="preview-a-toggles">
+                <nav class="preview-lang" aria-label={copy.language}>
+                    <a
+                        href={sitePath(previewPath('a', 'en'))}
+                        lang="en"
+                        hreflang="en"
+                        aria-current={!fr ? 'true' : undefined}
+                    >
+                        EN
+                    </a>
+                    <span aria-hidden="true">/</span>
+                    <a
+                        href={sitePath(previewPath('a', 'fr'))}
+                        lang="fr"
+                        hreflang="fr"
+                        aria-current={fr ? 'true' : undefined}
+                    >
+                        FR
+                    </a>
+                </nav>
+                <button
+                    type="button"
+                    class="preview-theme"
+                    data-theme-toggle
+                    aria-pressed="false"
+                    aria-label={copy.themeToDark}
+                >
+                    <span class="preview-theme-day">{copy.day}</span>
+                    <span class="preview-theme-night">{copy.night}</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="preview-a-shell">
+            <aside class="preview-a-rail">
+                <div class="preview-a-identity">
+                    <p class="preview-kicker">{copy.trackA}</p>
+                    <PixelPortrait
+                        alt={fr ? 'Portrait GitHub d’Enzo' : "Enzo's GitHub avatar"}
+                        toggleLabel={copy.portraitToggle}
+                    />
+                    <h1>{profile.name}</h1>
+                    <p class="preview-a-role">{copy.roleLine}</p>
+                    <p class="preview-a-place">{profile.location}</p>
+                    <p class="preview-a-status">
+                        <span aria-hidden="true">●</span> {copy.status}
+                    </p>
+                    <p class="preview-a-bio">{copy.shortBio}</p>
+                </div>
+
+                <nav class="preview-a-toc" aria-label={fr ? 'Sommaire' : 'Contents'}>
+                    {sections.map((section) => (
+                        <a href={`#${section.id}`} data-spy={section.id}>
+                            <span class="preview-a-toc-index">{section.index}</span>
+                            <span>{section.label}</span>
+                        </a>
+                    ))}
+                </nav>
+
+                <div class="preview-a-rail-foot">
+                    <div class="preview-a-toggles">
+                        <nav class="preview-lang" aria-label={copy.language}>
+                            <a
+                                href={sitePath(previewPath('a', 'en'))}
+                                lang="en"
+                                hreflang="en"
+                                aria-current={!fr ? 'true' : undefined}
+                            >
+                                EN
+                            </a>
+                            <span aria-hidden="true">/</span>
+                            <a
+                                href={sitePath(previewPath('a', 'fr'))}
+                                lang="fr"
+                                hreflang="fr"
+                                aria-current={fr ? 'true' : undefined}
+                            >
+                                FR
+                            </a>
+                        </nav>
+                        <button
+                            type="button"
+                            class="preview-theme"
+                            data-theme-toggle
+                            aria-pressed="false"
+                            aria-label={copy.themeToDark}
+                        >
+                            <span class="preview-theme-day">{copy.day}</span>
+                            <span class="preview-theme-night">{copy.night}</span>
+                        </button>
+                    </div>
+                    <div class="preview-a-links">
+                        <div class="preview-copy" data-copy-root>
+                            <a href={`mailto:${email}`}>{email}</a>
+                            <button
+                                type="button"
+                                class="preview-copy-btn"
+                                data-copy-email={email}
+                                data-copy-label={copy.copy}
+                                data-copied-label={copy.copied}
+                                aria-label={copy.copyEmail}
+                            >
+                                <span class="copy-icon">
+                                    <Icon name="copy" size={13} />
+                                </span>
+                                <span class="check-icon" hidden>
+                                    <Icon name="check" size={13} />
+                                </span>
+                                <span data-copy-text>{copy.copy}</span>
+                            </button>
+                            <span class="sr-only" aria-live="polite" data-copy-status></span>
+                        </div>
+                        <a href={profile.github} target="_blank" rel="noreferrer">
+                            <Icon name="github" size={14} /> GitHub
+                        </a>
+                        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                            <Icon name="linkedin" size={14} /> LinkedIn
+                        </a>
+                        <a class="preview-a-trail" href={sitePath(trailPath(lang))}>
+                            {copy.trailJournal} ↗
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="preview-a-rule" aria-hidden="true">
+                <span class="preview-a-rule-progress" data-progress></span>
+            </div>
+
+            <main id="main" class="preview-a-main">
+                <section id="experience" class="preview-a-section" data-reveal>
+                    <header class="preview-a-heading">
+                        <span>01</span>
+                        <h2>{copy.experience}</h2>
+                    </header>
+                    <div class="preview-a-timeline">
+                        {experience.map((item) => (
+                            <article class="preview-a-job" data-reveal data-stagger>
+                                <p class="preview-a-period">
+                                    {item.current && (
+                                        <span class="preview-dot" aria-hidden="true" />
+                                    )}
+                                    {formatCareerPeriod(lang, item)}
+                                </p>
+                                <div>
+                                    <h3>
+                                        {item.role[lang]}
+                                        <span>{item.company}</span>
+                                    </h3>
+                                    <p class="preview-meta">
+                                        {[item.contract[lang], item.location]
+                                            .filter(Boolean)
+                                            .join(' · ')}
+                                    </p>
+                                    <p>{item.summary[lang]}</p>
+                                    {item.technologies.length > 0 && (
+                                        <ul class="preview-tags">
+                                            {item.technologies.map((tech) => (
+                                                <li>{tech}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            </article>
+                        ))}
+                        {education.map((item) => (
+                            <article class="preview-a-job" data-reveal data-stagger>
+                                <p class="preview-a-period">{formatCareerPeriod(lang, item)}</p>
+                                <div>
+                                    <h3>
+                                        {item.degree[lang]}
+                                        {item.institution && <span>{item.institution[lang]}</span>}
+                                    </h3>
+                                    <p class="preview-meta">{item.subtitle[lang]}</p>
+                                    <p>{item.detail[lang]}</p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section id="projects" class="preview-a-section" data-reveal>
+                    <header class="preview-a-heading">
+                        <span>02</span>
+                        <h2>{copy.projects}</h2>
+                    </header>
+                    {featuredProjects.map((project) => (
+                        <article class="preview-a-featured" data-reveal data-stagger>
+                            <div class="preview-a-featured-copy">
+                                <p class="preview-kicker">{copy.featuredLabel}</p>
+                                <h3>{project.title[lang]}</h3>
+                                <p class="preview-lead">{project.summary[lang]}</p>
+                                <p>{project.description[lang]}</p>
+                                <ul class="preview-tags">
+                                    {project.technologies.map((tech) => (
+                                        <li>{tech}</li>
+                                    ))}
+                                </ul>
+                                <details class="preview-notes">
+                                    <summary>{copy.technicalNotes}</summary>
+                                    <p>{project.description[lang]}</p>
+                                    <p class="preview-meta">{project.technologies.join(' · ')}</p>
+                                </details>
+                                {project.website && (
+                                    <a
+                                        class="preview-button"
+                                        href={project.website}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        {copy.visitSite} <Icon name="arrow" size={13} />
+                                    </a>
+                                )}
+                            </div>
+                            {project.featureImages && (
+                                <div class="preview-a-shots">
+                                    {project.featureImages.map((image, index) => (
+                                        <img
+                                            src={sitePath(image)}
+                                            alt={imageAlts[index]}
+                                            width="1206"
+                                            height="2622"
+                                            loading="lazy"
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </article>
+                    ))}
+                    <div class="preview-a-grid">
+                        {secondaryProjects.map((project) => (
+                            <article class="preview-a-card" data-reveal data-stagger>
+                                <h3>{project.title[lang]}</h3>
+                                <p>{project.description[lang]}</p>
+                                <ul class="preview-tags">
+                                    {project.technologies.map((tech) => (
+                                        <li>{tech}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section id="stack" class="preview-a-section" data-reveal>
+                    <header class="preview-a-heading">
+                        <span>03</span>
+                        <h2>{copy.stack}</h2>
+                    </header>
+                    <p class="preview-kicker">{copy.stackCore}</p>
+                    <div class="preview-a-stack">
+                        {stack.core.map((group) => (
+                            <article class="preview-a-stack-card" data-reveal data-stagger>
+                                <h3>{group.label[lang]}</h3>
+                                <ul class="preview-tags">
+                                    {group.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
+                    <div class="preview-a-exploring" data-reveal data-stagger>
+                        <p class="preview-kicker">{stack.exploring.label[lang]}</p>
+                        <p>{stack.exploring.note[lang]}</p>
+                        <ul class="preview-tags">
+                            {stack.exploring.items.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="outside" class="preview-a-section" data-reveal>
+                    <header class="preview-a-heading">
+                        <span>04</span>
+                        <h2>{copy.outside}</h2>
+                    </header>
+                    <p>{copy.outsideCopy}</p>
+                    <ul class="preview-tags">
+                        <li>{copy.trailRunning}</li>
+                        <li>{copy.ultraTrail}</li>
+                    </ul>
+                    <a class="preview-text-link" href={sitePath(trailPath(lang))}>
+                        {copy.exploreTrail} <Icon name="arrow" size={14} />
+                    </a>
+                </section>
+
+                <section id="contact" class="preview-a-section" data-reveal>
+                    <header class="preview-a-heading">
+                        <span>05</span>
+                        <h2>{copy.contactTitle}</h2>
+                    </header>
+                    <p>{copy.contactCopy}</p>
+                    <div class="preview-a-contact">
+                        <div class="preview-copy preview-a-contact-email" data-copy-root>
+                            <a href={`mailto:${email}`}>
+                                <Icon name="mail" size={15} />
+                                <span>{email}</span>
+                            </a>
+                            <button
+                                type="button"
+                                class="preview-copy-btn"
+                                data-copy-email={email}
+                                data-copy-label={copy.copy}
+                                data-copied-label={copy.copied}
+                                aria-label={copy.copyEmail}
+                            >
+                                <span class="copy-icon">
+                                    <Icon name="copy" size={13} />
+                                </span>
+                                <span class="check-icon" hidden>
+                                    <Icon name="check" size={13} />
+                                </span>
+                                <span data-copy-text>{copy.copy}</span>
+                            </button>
+                            <span class="sr-only" aria-live="polite" data-copy-status></span>
+                        </div>
+                        <a href={profile.github} target="_blank" rel="noreferrer">
+                            <Icon name="github" size={15} /> @{profile.handle}
+                        </a>
+                        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                            <Icon name="linkedin" size={15} /> LinkedIn
+                        </a>
+                    </div>
+                    <p class="preview-a-current">
+                        {currentCompany()} · {profile.location}
+                    </p>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script>
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+        const sections = spyLinks
+            .map((link) => document.getElementById(link.dataset.spy || ''))
+            .filter((section): section is HTMLElement => Boolean(section));
+
+        const setActive = (id: string) => {
+            spyLinks.forEach((link) => {
+                const active = link.dataset.spy === id;
+                link.classList.toggle('is-active', active);
+                if (active) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        };
+
+        let lockedSpy = '';
+        const updateSpy = () => {
+            if (lockedSpy) {
+                setActive(lockedSpy);
+                return;
+            }
+            const marker = 140;
+            let current = sections[0];
+            for (const section of sections) {
+                if (section.getBoundingClientRect().top <= marker) current = section;
+            }
+            const atBottom =
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+            if (atBottom) current = sections[sections.length - 1];
+            if (current) setActive(current.id);
+        };
+        const unlockSpy = () => {
+            lockedSpy = '';
+        };
+        updateSpy();
+        spyLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                lockedSpy = link.dataset.spy || '';
+                if (lockedSpy) setActive(lockedSpy);
+            });
+        });
+        window.addEventListener('scroll', updateSpy, { passive: true });
+        window.addEventListener('resize', updateSpy);
+        window.addEventListener('wheel', unlockSpy, { passive: true });
+        window.addEventListener('touchmove', unlockSpy, { passive: true });
+        window.addEventListener('keydown', (event) => {
+            if (
+                ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(
+                    event.key,
+                )
+            )
+                unlockSpy();
+        });
+
+        const progress = document.querySelector<HTMLElement>('[data-progress]');
+        const updateProgress = () => {
+            if (!progress) return;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progress.style.transform = `scaleY(${ratio})`;
+        };
+        updateProgress();
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+
+        if (!reduce.matches && 'IntersectionObserver' in window) {
+            const reveal = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        const el = entry.target as HTMLElement;
+                        const order = Number(el.dataset.staggerIndex || '0');
+                        el.animate(
+                            [
+                                { opacity: 0, transform: 'translateY(12px)' },
+                                { opacity: 1, transform: 'translateY(0)' },
+                            ],
+                            {
+                                duration: 450,
+                                delay: order * 50,
+                                easing: 'cubic-bezier(.16,1,.3,1)',
+                                fill: 'both',
+                            },
+                        );
+                        reveal.unobserve(el);
+                    });
+                },
+                { threshold: 0.12 },
+            );
+            document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el, index) => {
+                if (el.hasAttribute('data-stagger')) el.dataset.staggerIndex = String(index % 6);
+                reveal.observe(el);
+            });
+        }
+    </script>
+</PreviewLayout>

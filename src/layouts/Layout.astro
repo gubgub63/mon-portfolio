@@ -1,45 +1,22 @@
 ---
 import '../styles/global.css';
-import Icon from '../components/Icon.astro';
 import SeoHead from '../components/SeoHead.astro';
-import { openSource } from '../data/open-source';
 import { profile } from '../data/profile';
 import { sitePath } from '../lib/paths';
+import { developerCopy, type DeveloperLang } from '../lib/developer';
 
 interface Props {
-    mode?: 'developer' | 'trail';
-    lang?: 'en' | 'fr';
+    lang?: DeveloperLang;
     title?: string;
     description?: string;
 }
 
 const {
-    mode = 'developer',
     lang = 'en',
-    title = 'Enzo — Software Engineer',
-    description = 'Software Engineer at Accenture. Web applications, e-commerce and data engineering.',
+    title = 'Enzo Gubbiotti — Software Engineer',
+    description = developerCopy.en.intro,
 } = Astro.props;
-const isTrail = mode === 'trail';
-const isFrench = lang === 'fr';
-const homePath = isFrench ? '/fr/' : '/';
-const trailPath = isFrench ? '/fr/trail/' : '/trail/';
-/** The trail world defaults to French: the header "Trail" switch always opens /fr/trail/.
- * /trail/ stays published (EN toggle, hreflang, sitemap) so existing English URLs keep working. */
-const defaultTrailPath = '/fr/trail/';
-const showOpenSource = openSource.maintained.length > 0 || openSource.mergedPrs.length > 0;
-const navigation = isTrail
-    ? [
-          { href: `${trailPath}#results`, label: isFrench ? 'Résultats' : 'Results' },
-          { href: `${trailPath}#gr441`, label: isFrench ? 'Défi GR441' : 'GR441 challenge' },
-          { href: `${trailPath}#partnerships`, label: isFrench ? 'Partenariats' : 'Partnerships' },
-      ]
-    : [
-          { href: `${homePath}#experience`, label: isFrench ? 'Parcours' : 'Experience' },
-          { href: `${homePath}#projects`, label: isFrench ? 'Projets' : 'Projects' },
-          ...(showOpenSource ? [{ href: `${homePath}#open-source`, label: 'Open Source' }] : []),
-          { href: `${homePath}#stack`, label: 'Stack' },
-          { href: `${homePath}#contact`, label: 'Contact' },
-      ];
+const copy = developerCopy[lang];
 ---
 
 <!doctype html>
@@ -52,17 +29,17 @@ const navigation = isTrail
             lang={lang}
             title={title}
             description={description}
-            enPath={isTrail ? '/trail/' : '/'}
-            frPath={isTrail ? defaultTrailPath : '/fr/'}
-            defaultLang={isTrail ? 'fr' : 'en'}
+            enPath="/"
+            frPath="/fr/"
+            defaultLang="en"
             image={{
                 path: '/images/profile.png',
-                alt: isFrench ? 'Portrait d’Enzo Gubbiotti' : 'Portrait of Enzo Gubbiotti',
+                alt: lang === 'fr' ? 'Portrait d’Enzo Gubbiotti' : 'Portrait of Enzo Gubbiotti',
                 width: 460,
                 height: 460,
             }}
             twitterCard="summary"
-            sameAs={isTrail ? undefined : [profile.github, profile.linkedin].filter(Boolean)}
+            sameAs={[profile.github, profile.linkedin].filter(Boolean)}
         />
         <link rel="icon" href={sitePath('/favicon.svg')} />
         <title>{title}</title>
@@ -73,180 +50,70 @@ const navigation = isTrail
             } catch {}
         </script>
     </head>
-    <body class:list={{ 'trail-mode': isTrail }}>
+    <body class="developer-mode">
         <a class="skip-link" href="#main">
-            {isFrench ? 'Aller au contenu' : 'Skip to content'}
+            {copy.skip}
         </a>
-        <header class="site-header">
-            <nav
-                class="shell nav"
-                aria-label={isFrench ? 'Navigation principale' : 'Main navigation'}
-            >
-                <div class="nav-identity">
-                    <a
-                        class="wordmark"
-                        href={sitePath(homePath)}
-                        aria-label={isFrench ? 'Accueil Enzo' : 'Enzo home'}
-                    >
-                        ENZO
-                    </a>
-                    <div
-                        class="mode-switch"
-                        role="group"
-                        aria-label={
-                            isFrench ? 'Explorer mes deux univers' : 'Explore my two worlds'
-                        }
-                    >
-                        <a href={sitePath(homePath)} aria-current={!isTrail ? 'page' : undefined}>
-                            <Icon name="code" size={14} /> {isFrench ? 'Développeur' : 'Developer'}
-                        </a>
-                        <a
-                            href={sitePath(isTrail ? trailPath : defaultTrailPath)}
-                            hreflang={isTrail ? undefined : 'fr'}
-                            aria-current={isTrail ? 'page' : undefined}
-                        >
-                            <Icon name="mountain" size={14} /> Trail
-                        </a>
-                    </div>
-                </div>
-                <div class="nav-links">
-                    {navigation.map((item) => (
-                        <a class="section-nav-link" href={sitePath(item.href)}>
-                            {item.label}
-                        </a>
-                    ))}
-                    <span class="nav-divider"></span>
-                    <div
-                        class="language-switch"
-                        role="group"
-                        aria-label={isFrench ? 'Langue du site' : 'Site language'}
-                    >
-                        <a
-                            href={sitePath(isTrail ? '/trail/' : '/')}
-                            lang="en"
-                            hreflang="en"
-                            aria-current={!isFrench ? 'true' : undefined}
-                        >
-                            EN
-                        </a>
-                        <span aria-hidden="true">/</span>
-                        <a
-                            href={sitePath(isTrail ? '/fr/trail/' : '/fr/')}
-                            lang="fr"
-                            hreflang="fr"
-                            aria-current={isFrench ? 'true' : undefined}
-                        >
-                            FR
-                        </a>
-                    </div>
-                    <button
-                        id="theme-toggle"
-                        class="icon-button"
-                        aria-label={isFrench ? 'Activer le thème sombre' : 'Switch to dark theme'}
-                        aria-pressed="false"
-                    >
-                        <span class="sun-icon">
-                            <Icon name="sun" size={16} />
-                        </span>
-                        <span class="moon-icon">
-                            <Icon name="moon" size={16} />
-                        </span>
-                    </button>
-                </div>
-            </nav>
-        </header>
-        <main id="main" class="shell">
-            <slot />
-        </main>
-        <footer class="shell site-footer">
-            <div>
-                <p class="footer-thought">
-                    {isTrail
-                        ? isFrench
-                            ? 'Des volcans. Vers de nouveaux horizons.'
-                            : 'From the volcanoes. Towards something bigger.'
-                        : isFrench
-                          ? 'Toujours avancer. Toujours progresser.'
-                          : 'One step further. One iteration better.'}
-                </p>
-                <p>
-                    Enzo <span>/</span>{' '}
-                    {isTrail
-                        ? isFrench
-                            ? 'Toujours en mouvement'
-                            : 'Always moving'
-                        : isFrench
-                          ? 'Toujours apprendre'
-                          : 'Always learning'}{' '}
-                    <span>/</span> {isTrail ? 'Puy-de-Dôme, FR' : 'France'}
-                </p>
-            </div>
-            <a
-                href={
-                    isTrail
-                        ? 'https://utmb.world/fr/runner/7379898.enzo.gubbiotti'
-                        : 'https://github.com/gubgub63'
-                }
-                target="_blank"
-                rel="noreferrer"
-                aria-label={
-                    isTrail
-                        ? isFrench
-                            ? 'Enzo sur UTMB'
-                            : 'Enzo on UTMB'
-                        : isFrench
-                          ? 'Enzo sur GitHub'
-                          : 'Enzo on GitHub'
-                }
-            >
-                <Icon name={isTrail ? 'mountain' : 'github'} />
-            </a>
-        </footer>
+        <slot />
         <script>
             const isFrench = document.documentElement.lang === 'fr';
-            const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+            const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
             function syncTheme() {
                 const dark = document.documentElement.dataset.theme === 'dark';
-                button?.setAttribute('aria-pressed', String(dark));
-                button?.setAttribute(
-                    'aria-label',
-                    isFrench
-                        ? `Activer le thème ${dark ? 'clair' : 'sombre'}`
-                        : `Switch to ${dark ? 'light' : 'dark'} theme`,
-                );
+                buttons.forEach((button) => {
+                    button.setAttribute('aria-pressed', String(dark));
+                    button.setAttribute(
+                        'aria-label',
+                        isFrench
+                            ? dark
+                                ? 'Activer le thème clair'
+                                : 'Activer le thème sombre'
+                            : dark
+                              ? 'Switch to light theme'
+                              : 'Switch to dark theme',
+                    );
+                });
                 document
                     .querySelector('meta[name="theme-color"]')
                     ?.setAttribute('content', dark ? '#0e1013' : '#ffffff');
             }
             syncTheme();
-            button?.addEventListener('click', () => {
-                const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-                document.documentElement.dataset.theme = theme;
-                try {
-                    localStorage.setItem('theme', theme);
-                } catch {}
-                syncTheme();
+            buttons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const theme =
+                        document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.dataset.theme = theme;
+                    try {
+                        localStorage.setItem('theme', theme);
+                    } catch {}
+                    syncTheme();
+                });
             });
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-            if (!reduce.matches && 'IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(
-                    (entries) =>
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.animate(
-                                    [
-                                        { opacity: 0.55, transform: 'translateY(12px)' },
-                                        { opacity: 1, transform: 'translateY(0)' },
-                                    ],
-                                    { duration: 550, easing: 'cubic-bezier(.16,1,.3,1)' },
-                                );
-                                observer.unobserve(entry.target);
-                            }
-                        }),
-                    { threshold: 0.08 },
-                );
-                document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-            }
+
+            document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(btn.dataset.copyEmail || '');
+                    } catch {
+                        return;
+                    }
+                    const live =
+                        btn.closest('[data-copy-root]')?.querySelector('[data-copy-status]') ||
+                        document.querySelector('[data-copy-status]');
+                    const paint = (copied: boolean) => {
+                        btn.querySelector('.copy-icon')?.toggleAttribute('hidden', copied);
+                        btn.querySelector('.check-icon')?.toggleAttribute('hidden', !copied);
+                        const label = copied
+                            ? btn.dataset.copiedLabel || ''
+                            : btn.dataset.copyLabel || '';
+                        const text = btn.querySelector('[data-copy-text]');
+                        if (text) text.textContent = label;
+                        if (live) live.textContent = copied ? label : '';
+                    };
+                    paint(true);
+                    setTimeout(() => paint(false), 2000);
+                });
+            });
         </script>
     </body>
 </html>

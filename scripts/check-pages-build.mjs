@@ -10,10 +10,6 @@ const pages = [
     'fr/trail/index.html',
     'trail/gr441/index.html',
     'fr/trail/gr441/index.html',
-    'preview-a/index.html',
-    'fr/preview-a/index.html',
-    'preview-b/index.html',
-    'fr/preview-b/index.html',
 ];
 const errors = [];
 

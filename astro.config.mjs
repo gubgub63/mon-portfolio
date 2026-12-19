@@ -17,7 +17,6 @@ export default defineConfig({
                 defaultLocale: 'en',
                 locales: { en: 'en', fr: 'fr' },
             },
-            filter: (page) => !page.includes('/preview-'),
         }),
     ],
     vite: {

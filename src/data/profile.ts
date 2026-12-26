@@ -197,6 +197,21 @@ export const projects: Project[] = [
         technologies: ['SwiftUI', 'Jetpack Compose', 'Django', 'Astro'],
     },
     {
+        slug: 'agentdeck',
+        title: { en: 'AgentDeck', fr: 'AgentDeck' },
+        summary: {
+            en: 'Claude Code and Codex sessions side by side on macOS.',
+            fr: 'Des sessions Claude Code et Codex côte à côte sur macOS.',
+        },
+        description: {
+            en: 'A native macOS app that runs Claude Code and Codex sessions side by side, with diffs, isolated worktrees and a main agent you can write to or call to launch and follow the others.',
+            fr: 'Une application macOS native pour faire tourner des sessions Claude Code et Codex côte à côte, avec les diffs, des worktrees isolés et un agent principal à qui on écrit ou qu’on appelle pour lancer et suivre les autres.',
+        },
+        repo: 'https://github.com/gubgub63/AgentDeck',
+        technologies: ['Rust', 'GPUI', 'Swift'],
+        year: 2026,
+    },
+    {
         slug: 'dansenity',
         title: { en: 'Dansenity', fr: 'Dansenity' },
         summary: {

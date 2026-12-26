@@ -1,0 +1,61 @@
+---
+import { patches } from '../data/patches';
+
+interface Props {
+    id: string;
+    /** `sewn` is full embroidery, `outline` is the dashed place kept for it. */
+    look: 'sewn' | 'outline';
+    /** Distinguishes two copies of the same patch on one page. */
+    copy: string;
+}
+const { id, look, copy } = Astro.props;
+const art = patches[id];
+const clip = `patch-${id}-${look}-${copy}`;
+---
+
+<svg class:list={['patch', `patch-${look}`]} viewBox="0 0 200 200" aria-hidden="true">
+    <clipPath id={clip}>
+        <path d={art.shape}></path>
+    </clipPath>
+    {look === 'sewn' ? (
+        <>
+            <g clip-path={`url(#${clip})`}>
+                <path d={art.shape} fill={art.base} />
+                <path d={art.shape} fill="url(#thread-c)" />
+                {art.regions.map((region) => (
+                    <>
+                        <path d={region.d} fill={region.fill} />
+                        <path d={region.d} fill={`url(#thread-${region.thread})`} />
+                    </>
+                ))}
+            </g>
+            {art.texts.map((line) => (
+                <>
+                    <text x={line.x} y={line.y} font-size={line.size} fill={line.fill}>
+                        {line.text}
+                    </text>
+                    <text x={line.x} y={line.y} font-size={line.size} fill="url(#thread-a)">
+                        {line.text}
+                    </text>
+                </>
+            ))}
+            <path class="merrow-shade" d={art.shape} />
+            <path class="merrow-base" d={art.shape} stroke={art.border} />
+            <path class="merrow-thread" d={art.shape} />
+        </>
+    ) : (
+        <>
+            <g clip-path={`url(#${clip})`}>
+                {art.regions.map((region) => (
+                    <path class="chalk" d={region.d} />
+                ))}
+            </g>
+            {art.texts.map((line) => (
+                <text class="chalk-text" x={line.x} y={line.y} font-size={line.size}>
+                    {line.text}
+                </text>
+            ))}
+            <path class="stitch-line" d={art.shape} />
+        </>
+    )}
+</svg>

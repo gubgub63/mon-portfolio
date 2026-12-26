@@ -1,0 +1,827 @@
+@font-face {
+    font-family: Archivo;
+    src: url('../assets/fonts/archivo-latin-var.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+:root {
+    --red: #b81d2c;
+    --navy: #17305c;
+    --yellow: #ffc629;
+    --white: #fff;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    scroll-behavior: smooth;
+    scrollbar-color: var(--white) var(--red);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--red);
+    color: var(--white);
+    font:
+        400 1.0625rem/1.55 Archivo,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--yellow);
+    color: var(--navy);
+}
+
+:focus-visible {
+    outline: 3px dashed currentColor;
+    outline-offset: 5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+}
+
+a svg {
+    vertical-align: -0.15em;
+}
+
+.wrap {
+    width: min(100% - clamp(2.5rem, 8vw, 8rem), 80rem);
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+    background: var(--white);
+    color: var(--navy);
+    transform: translateY(-110%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.thread-defs {
+    position: absolute;
+}
+
+/* Ripstop: a fine weave with a stronger thread every 12px. */
+.fabric {
+    background-color: var(--cloth);
+    background-image:
+        repeating-linear-gradient(0deg, rgb(255 255 255 / 0.055) 0 1px, transparent 1px 12px),
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.055) 0 1px, transparent 1px 12px),
+        repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+}
+
+.fabric-red {
+    --needle-thread: var(--yellow);
+    --cloth: var(--red);
+    color: var(--white);
+}
+
+.fabric-yellow {
+    --needle-thread: var(--red);
+    --cloth: var(--yellow);
+    color: var(--navy);
+}
+
+.fabric-navy {
+    --cloth: var(--navy);
+    color: var(--white);
+}
+
+/* Two rows of stitches where one cloth is sewn over another. */
+.seam {
+    position: relative;
+    box-shadow: 0 -5px 12px rgb(0 0 0 / 0.25);
+}
+
+.seam::before {
+    content: '';
+    position: absolute;
+    inset: 9px 0 auto;
+    height: 10px;
+    border-block: 2px dashed currentColor;
+    opacity: 0.75;
+}
+
+/* Header */
+.masthead,
+.masthead-side,
+.masthead nav,
+.masthead-side div {
+    display: flex;
+    align-items: center;
+}
+
+.masthead {
+    justify-content: space-between;
+    padding-block: 1rem;
+    font-weight: 600;
+}
+
+.masthead nav,
+.masthead-side {
+    gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.masthead a {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.masthead-side div a {
+    justify-content: center;
+    min-width: 40px;
+}
+
+.masthead a:hover,
+.masthead a[aria-current] {
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-decoration-thickness: 2px;
+}
+
+/* Patches */
+.patch {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.patch text {
+    font-family: Archivo, sans-serif;
+    font-stretch: 125%;
+    font-weight: 900;
+    text-anchor: middle;
+}
+
+.patch-sewn {
+    filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.38));
+}
+
+.merrow-shade,
+.merrow-base,
+.merrow-thread {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.merrow-shade {
+    stroke: rgb(0 0 0 / 0.35);
+    stroke-width: 12.5;
+}
+
+.merrow-base {
+    stroke-width: 11;
+}
+
+.merrow-thread {
+    stroke: rgb(0 0 0 / 0.26);
+    stroke-width: 11;
+    stroke-dasharray: 0.7 1.7;
+}
+
+.chalk {
+    fill: var(--cloth);
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-opacity: 0.6;
+    stroke-dasharray: 3 3;
+}
+
+.chalk-text {
+    fill: currentColor;
+}
+
+.stitch-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 8 7;
+}
+
+.patch-stack {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.patch-stack .patch-outline + .patch-sewn {
+    position: absolute;
+    inset: 0 0 auto;
+}
+
+.is-sewing .patch-sewn {
+    clip-path: inset(calc((1 - var(--sewn)) * 100%) -5% -10%);
+}
+
+button.patch-stack {
+    cursor: pointer;
+}
+
+button.patch-stack .patch-sewn {
+    clip-path: inset(110% -5% -10%);
+    transition: clip-path 0.9s var(--ease);
+}
+
+button.patch-stack[aria-pressed='true'] .patch-sewn {
+    clip-path: inset(-5% -5% -10%);
+}
+
+/* A preview lies inside its dashed place, without the sewn border of a finished race. */
+button.patch-stack .patch-outline + .patch-sewn {
+    scale: 0.9;
+}
+
+button.patch-stack .patch-sewn :is(.merrow-shade, .merrow-base, .merrow-thread) {
+    display: none;
+}
+
+.preview-note {
+    display: block;
+    min-height: 1.5em;
+    margin-top: 0.75rem;
+    font:
+        600 0.9375rem/1.5 Archivo,
+        sans-serif;
+    text-align: center;
+    visibility: hidden;
+}
+
+[aria-pressed='true'] .chalk {
+    visibility: hidden;
+}
+
+[aria-pressed='true'] .preview-note {
+    visibility: visible;
+}
+
+button.patch-stack .stitch-line {
+    transition: stroke-dashoffset 0.9s var(--ease);
+}
+
+button.patch-stack:hover .stitch-line {
+    stroke-dashoffset: -45;
+}
+
+/* First screen */
+.vest {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(4rem, 9vw, 8rem);
+}
+
+.vest-top {
+    display: grid;
+    gap: 1.5rem;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 11.5vw, 6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-transform: uppercase;
+}
+
+.vest-top p {
+    max-width: 44ch;
+    font-size: 1.125rem;
+}
+
+.vest-patches {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    margin-top: 2rem;
+}
+
+.vest-patches a {
+    display: block;
+    text-decoration: none;
+}
+
+.vest-patches .patch-stack {
+    transition: transform 0.6s var(--ease);
+}
+
+.vest-patches a:hover .patch-stack {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.patch-name {
+    display: block;
+    margin-top: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.vest-patches li:nth-child(3n + 1) {
+    grid-column: 1 / 7;
+    --tilt: -7deg;
+}
+
+.vest-patches li:nth-child(3n + 2) {
+    grid-column: 7 / 13;
+    margin-top: 3rem;
+    --tilt: 5deg;
+}
+
+.vest-patches li:nth-child(3n + 3) {
+    grid-column: 2 / 12;
+    margin-top: 1.5rem;
+    --tilt: -3deg;
+}
+
+.vest-patches .patch-stack {
+    transform: rotate(var(--tilt));
+}
+
+@media (min-width: 48rem) {
+    .vest-top {
+        grid-template-columns: 1.7fr 1fr;
+        align-items: end;
+        gap: 3rem;
+    }
+
+    .vest-patches li:nth-child(3n + 1) {
+        grid-column: 1 / 5;
+        margin-top: 2.5rem;
+    }
+
+    .vest-patches li:nth-child(3n + 2) {
+        grid-column: 5 / 9;
+        margin: 0 -0.5rem;
+    }
+
+    .vest-patches li:nth-child(3n + 3) {
+        grid-column: 9 / 13;
+        margin: 1.5rem -1.5rem 0 1.5rem;
+    }
+}
+
+/* Finished races */
+.done-races {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.done-races article {
+    max-width: 34rem;
+    scroll-margin-top: 2rem;
+}
+
+.done-races h3 {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.08;
+}
+
+.done-date {
+    margin-block: 0.75rem;
+    font-weight: 700;
+}
+
+/* A woven satin label, stitched down at both ends. */
+.label {
+    position: relative;
+    margin-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 10vw, 9rem);
+    padding: 1.75rem clamp(1.25rem, 5vw, 4.5rem);
+    background: repeating-linear-gradient(0deg, #f1f4f9 0 1px, #fff 1px 3px);
+    color: var(--navy);
+    box-shadow: 0 5px 10px rgb(0 0 0 / 0.28);
+}
+
+.label::before,
+.label::after {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    border-left: 3px dashed var(--red);
+}
+
+.label::before {
+    left: 0.5rem;
+}
+
+.label::after {
+    right: 0.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.label h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.375rem, 3vw, 2.25rem);
+}
+
+th,
+td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-top: 1px solid rgb(23 48 92 / 0.25);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    border: 0;
+    padding-block: 0 0.4rem;
+    font-size: 0.875rem;
+}
+
+tbody th {
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+th time {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+td {
+    white-space: nowrap;
+}
+
+td strong {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--red);
+}
+
+.label-soft {
+    font-size: 0.875rem;
+}
+
+.label > p {
+    padding-top: 1rem;
+    border-top: 1px solid rgb(23 48 92 / 0.25);
+    font-size: 0.9375rem;
+}
+
+@media (min-width: 48rem) {
+    .done-races {
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 6vw, 6rem);
+    }
+
+    td strong {
+        display: inline;
+        margin-left: 0.75rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    .masthead {
+        font-size: 0.9375rem;
+    }
+
+    .masthead nav,
+    .masthead-side {
+        gap: 0.8rem;
+    }
+
+    .masthead-side div a {
+        min-width: 32px;
+    }
+
+    .label {
+        margin-inline: -0.75rem;
+    }
+
+    th,
+    td {
+        padding-right: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    th time,
+    td strong,
+    .label-soft {
+        font-size: 0.8125rem;
+    }
+}
+
+/* Val d'Aran */
+.next {
+    display: grid;
+    align-items: center;
+    gap: 3rem;
+    padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.next-patch {
+    max-width: 34rem;
+    margin-inline: auto;
+}
+
+.needle {
+    position: absolute;
+    bottom: calc(var(--sewn) * 100% - 1%);
+    left: 77%;
+    width: 25%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--needle-thread, var(--red));
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.3));
+}
+
+.needle-steel {
+    fill: #eef2f7;
+    stroke: #6f7d92;
+    stroke-width: 1;
+}
+
+.countdown {
+    margin-block: 1.75rem 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.countdown strong {
+    font-size: 2.5rem;
+    font-stretch: 125%;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.next-text p:not(.countdown) {
+    max-width: 56ch;
+}
+
+.next-text a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding-block: 0.6rem;
+    font-weight: 700;
+}
+
+@media (min-width: 60rem) {
+    .next {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 5rem;
+    }
+}
+
+/* Checklist */
+.checklist {
+    padding-block: clamp(5rem, 10vw, 8rem);
+}
+
+.checklist-head p {
+    max-width: 48ch;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+}
+
+.crown {
+    margin-top: 3.5rem;
+}
+
+.crown-patches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+}
+
+.crown-patches h4 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.4rem;
+    font-size: clamp(0.8125rem, 2vw, 1.375rem);
+    line-height: 1.15;
+}
+
+.crown-patches p {
+    padding-inline: 0.25rem;
+    font-size: clamp(0.8125rem, 1.5vw, 1.0625rem);
+    line-height: 1.4;
+}
+
+.crown-text {
+    max-width: 30rem;
+    margin-bottom: 2rem;
+}
+
+.crown-text h3,
+.wishes h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.crown-text p {
+    margin-top: 0.75rem;
+}
+
+.wishes {
+    display: grid;
+    gap: 3.5rem;
+    margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.wishes button {
+    max-width: 21rem;
+}
+
+.wishes li > div {
+    margin-top: 0.75rem;
+}
+
+.wish-distance {
+    margin-block: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--yellow);
+}
+
+@media (min-width: 60rem) {
+    .crown {
+        display: grid;
+        grid-template-columns: 2.6fr 1fr;
+        align-items: center;
+        gap: 4rem;
+    }
+
+    .crown-text {
+        order: 1;
+        margin-bottom: 0;
+    }
+}
+
+@media (min-width: 48rem) {
+    .wishes {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .crown-patches {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: left;
+    }
+
+    .crown-patches li {
+        display: grid;
+        grid-template-columns: 11rem 1fr;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .crown-patches h4 {
+        margin-top: 0;
+        font-size: 1.25rem;
+    }
+
+    .crown-patches p {
+        padding: 0;
+        font-size: 1rem;
+    }
+
+    .crown-patches .preview-note {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* About */
+.about {
+    display: grid;
+    align-items: center;
+    gap: 3rem;
+    padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.about-photos {
+    position: relative;
+    padding-bottom: 3rem;
+}
+
+.about-photos img {
+    display: block;
+    height: auto;
+    border: 7px solid var(--white);
+    outline: 2px dashed var(--red);
+    outline-offset: -5px;
+    box-shadow: 0 5px 9px rgb(0 0 0 / 0.35);
+}
+
+.about-run {
+    width: 92%;
+    rotate: -1.5deg;
+}
+
+.about-face {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 34%;
+    rotate: 4deg;
+}
+
+.about-text p {
+    max-width: 48ch;
+    margin-block: 1.25rem;
+}
+
+.about-text li a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 60rem) {
+    .about {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 5rem;
+    }
+}
+
+/* One entrance: the vest patches are pressed onto the fabric. */
+@media (prefers-reduced-motion: no-preference) {
+    .vest-patches li {
+        animation: press 0.9s var(--ease) backwards;
+    }
+
+    .vest-patches li:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .vest-patches li:nth-child(3) {
+        animation-delay: 0.2s;
+    }
+
+    @keyframes press {
+        from {
+            scale: 1.12;
+            filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.35));
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
